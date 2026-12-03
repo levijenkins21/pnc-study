@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L&amp;H — Ch4 Flashcards</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0a0a;color:#e2e2e2;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:1rem 1rem 4rem}
+  .top{width:100%;max-width:660px;margin-bottom:1rem}
+  .title{font-size:11px;letter-spacing:2px;color:#5b8dee;text-transform:uppercase;margin-bottom:4px}
+  h1{font-size:20px;font-weight:600;color:#fff;margin-bottom:.3rem}
+  .subtitle{font-size:12px;color:#555;margin-bottom:.8rem}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.7rem}
+  select{background:#1a1a1a;border:1px solid #2a2a2a;color:#e2e2e2;padding:7px 10px;border-radius:8px;font-size:13px;cursor:pointer}
+  .btn-sm{padding:7px 14px;font-size:12px;font-weight:500;cursor:pointer;border-radius:8px;border:1px solid #2a2a2a;background:#1a1a1a;color:#e2e2e2;transition:background .15s}
+  .btn-sm:hover{background:#222}
+  .prog-wrap{background:#1e1e1e;border-radius:2px;height:3px;margin-bottom:.4rem}
+  .prog-fill{height:3px;background:#5b8dee;border-radius:2px;transition:width .3s}
+  .stats{font-size:12px;color:#555;display:flex;gap:16px;margin-bottom:1rem}
+  .stat-val{color:#e2e2e2;font-weight:600}
+  .card-wrap{width:100%;max-width:660px;perspective:1200px;cursor:pointer;margin-bottom:1rem;user-select:none}
+  .card-inner{position:relative;min-height:300px;transition:transform .5s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d}
+  .card-wrap.flipped .card-inner{transform:rotateY(180deg)}
+  .face{position:absolute;width:100%;min-height:300px;border-radius:16px;padding:2rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+  .front{background:#141414;border:1px solid #222}
+  .back{background:#0d1a2e;border:1px solid #1e3a6e;transform:rotateY(180deg)}
+  .face-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#444;margin-bottom:.6rem}
+  .back .face-label{color:#1e3a6e}
+  .section-tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#5b8dee;margin-bottom:.5rem;text-align:center}
+  .q-text{font-size:16px;font-weight:500;color:#fff;line-height:1.5;text-align:center}
+  .a-text{font-size:15px;color:#ccc;line-height:1.65;text-align:center}
+  .nav-row{width:100%;max-width:660px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:1rem}
+  .counter{font-size:13px;color:#555;text-align:center;flex:1}
+  .nav-btn{padding:10px 22px;font-size:13px;font-weight:500;cursor:pointer;border-radius:8px;border:1px solid #2a2a2a;background:#1a1a1a;color:#e2e2e2;transition:background .15s}
+  .nav-btn:hover{background:#222}
+  .nav-btn:disabled{opacity:.3;cursor:default}
+  .know-row{width:100%;max-width:660px;display:none;gap:10px;margin-bottom:1rem}
+  .card-wrap.flipped ~ .know-row{display:flex}
+  .know-btn{flex:1;padding:11px;font-size:13px;font-weight:600;cursor:pointer;border-radius:10px;border:none;transition:opacity .15s}
+  .know-btn.yes{background:#0a2e0a;color:#4aaa4a;border:1px solid #1a4a1a}
+  .know-btn.no{background:#2e0a0a;color:#c05050;border:1px solid #4a1a1a}
+  .know-btn:hover{opacity:.8}
+  .done-screen{display:none;width:100%;max-width:660px;background:#141414;border:1px solid #222;border-radius:16px;padding:2rem;text-align:center}
+  .done-screen.show{display:block}
+  @media(max-width:480px){.q-text{font-size:14px}.a-text{font-size:13px}.face{padding:1.4rem}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="title">Life &amp; Health Exam · Chapter 4</div>
+  <h1>Chapter Flashcards</h1>
+  <div class="subtitle">Retirement and Other Insurance Concepts</div>
+  <div class="controls">
+    <select id="sectionFilter" onchange="filterSection()">
+      <option value="all">All Topics</option>
+<option value="Third Party">Third Party</option>
+<option value="Settlements">Settlements</option>
+<option value="Group">Group</option>
+<option value="Retirement">Retirement</option>
+<option value="Needs">Needs</option>
+<option value="Business">Business</option>
+<option value="Tax">Tax</option>
+<option value="Social Security">Social Security</option>
+    </select>
+    <button class="btn-sm" onclick="shuffle()">🔀 Shuffle</button>
+    <button class="btn-sm" onclick="resetProgress()">↺ Reset</button>
+  </div>
+  <div class="prog-wrap"><div class="prog-fill" id="prog"></div></div>
+  <div class="stats">
+    <span>Card <span class="stat-val" id="cardNum">1</span> of <span class="stat-val" id="cardTotal">0</span></span>
+    <span>✓ <span class="stat-val" id="knewCount" style="color:#4aaa4a">0</span> knew it</span>
+    <span>✗ <span class="stat-val" id="stillCount" style="color:#c05050">0</span> still learning</span>
+  </div>
+</div>
+
+<div class="card-wrap" id="cardWrap" onclick="flip()">
+  <div class="card-inner">
+    <div class="face front">
+      <div class="face-label">Question — tap to reveal answer</div>
+      <div class="section-tag" id="sectionText"></div>
+      <div class="q-text" id="qText"></div>
+    </div>
+    <div class="face back">
+      <div class="face-label">Answer</div>
+      <div class="a-text" id="aText"></div>
+    </div>
+  </div>
+</div>
+
+<div class="know-row" id="knowRow">
+  <button class="know-btn yes" onclick="markKnew()">✓ Knew it</button>
+  <button class="know-btn no" onclick="markLearning()">✗ Still learning</button>
+</div>
+
+<div class="nav-row">
+  <button class="nav-btn" id="prevBtn" onclick="prev()">← Prev</button>
+  <span class="counter" id="counter"></span>
+  <button class="nav-btn" id="nextBtn" onclick="next()">Next →</button>
+</div>
+
+<div class="done-screen" id="doneScreen">
+  <div style="font-size:32px;margin-bottom:.5rem">🎉</div>
+  <div style="font-size:20px;font-weight:600;color:#fff;margin-bottom:.5rem">Deck complete!</div>
+  <div id="doneStats" style="font-size:14px;color:#aaa;margin-bottom:1.2rem"></div>
+  <button class="btn-sm" onclick="restart()" style="padding:10px 24px;font-size:14px">Start Over</button>
+  <button class="btn-sm" onclick="reviewLearning()" style="padding:10px 24px;font-size:14px;margin-left:8px">Review Still Learning</button>
+</div>
+
+<a href="LH_Dashboard.html" style="position:fixed;bottom:16px;left:16px;padding:8px 16px;background:#141414;border:1px solid #2a2a2a;border-radius:8px;color:#888;font-size:12px;font-family:-apple-system,sans-serif;text-decoration:none;z-index:999">← Home</a>
+
+<script>
+const ALL_CARDS = [
+{ s:"Third Party", q:"What is third-party ownership?", a:"The policyowner is not the insured, as in business policies or a parent owning a child's policy." },
+{ s:"Settlements", q:"What is a life settlement?", a:"Selling an existing policy to a third party, usually for more than its cash surrender value." },
+{ s:"Settlements", q:"What kind of assignment does a life settlement require?", a:"Absolute assignment." },
+{ s:"Settlements", q:"Whom does a life settlement broker represent?", a:"Only the policyowner, with a fiduciary duty." },
+{ s:"Group", q:"What type of insurance is group life usually written as?", a:"Annually renewable term." },
+{ s:"Group", q:"Master contract vs. certificate?", a:"The employer (sponsor) gets the master contract; each insured gets a certificate of insurance." },
+{ s:"Group", q:"Noncontributory participation requirement?", a:"100% of eligible employees; employer pays all." },
+{ s:"Group", q:"Contributory participation requirement?", a:"75% of eligible employees; cost shared." },
+{ s:"Group", q:"How long to convert group life after leaving?", a:"Usually 31 days, with no proof of insurability." },
+{ s:"Group", q:"What happens if the employee dies during the conversion period?", a:"The group policy pays the death benefit." },
+{ s:"Group", q:"If the master policy ends, who may convert?", a:"Anyone covered at least 5 years." },
+{ s:"Retirement", q:"Name 3 features of qualified plans.", a:"IRS approved; can't discriminate for the prohibited group; permanent with a vesting requirement." },
+{ s:"Retirement", q:"Nonqualified plan examples?", a:"Deferred compensation, split-dollar, Section 162 executive bonus, individual annuities." },
+{ s:"Retirement", q:"Traditional IRA contributions are made with…", a:"Pre-tax (deductible) dollars. Distributions are taxable." },
+{ s:"Retirement", q:"Roth IRA contributions are made with…", a:"After-tax dollars. Qualified distributions aren't taxable." },
+{ s:"Retirement", q:"Early withdrawal penalty and age?", a:"10% before age 59½." },
+{ s:"Retirement", q:"When must traditional IRA distributions start?", a:"Age 73 (required minimum distribution)." },
+{ s:"Retirement", q:"Excess IRA contribution penalty?", a:"6% per year while the excess stays in." },
+{ s:"Retirement", q:"How long must a Roth be open to grow tax free?", a:"At least 5 years." },
+{ s:"Retirement", q:"Rollover deadline?", a:"60 days." },
+{ s:"Retirement", q:"Withholding when a distribution is paid to the participant?", a:"20%. A direct rollover avoids it." },
+{ s:"Retirement", q:"Who uses an HR-10 (Keogh) plan?", a:"Self-employed people and partners owning at least 10%." },
+{ s:"Retirement", q:"Who funds a SEP?", a:"The employer, into employees' IRAs." },
+{ s:"Retirement", q:"SIMPLE plan size limit?", a:"No more than 100 employees earning at least $5,000." },
+{ s:"Retirement", q:"Who can use a 403(b)?", a:"Employees of 501(c)(3) nonprofits and public schools." },
+{ s:"Needs", q:"What is estate creation?", a:"Buying life insurance creates an immediate estate when the first premium is paid." },
+{ s:"Needs", q:"What is estate conservation?", a:"Using proceeds to pay estate taxes so heirs don't have to sell assets." },
+{ s:"Business", q:"Who is owner, payor and beneficiary of key person insurance?", a:"The business. The key employee is the insured." },
+{ s:"Business", q:"Cross-purchase vs. entity buy-sell?", a:"Cross-purchase: each partner insures the others. Entity: the business buys the deceased owner's interest." },
+{ s:"Business", q:"How is an executive bonus taxed?", a:"Deductible to the employer, taxable income to the employee." },
+{ s:"Tax", q:"Are life insurance premiums deductible?", a:"No." },
+{ s:"Tax", q:"Is a lump-sum death benefit taxable?", a:"No, unless the policy was transferred for value." },
+{ s:"Tax", q:"Settlement option taxation?", a:"Principal tax free; interest taxable." },
+{ s:"Tax", q:"When is cash value taxed?", a:"At surrender, on the amount over premiums paid." },
+{ s:"Tax", q:"Group life amount that's tax free to the employee?", a:"$50,000 or less." },
+{ s:"Tax", q:"Are key person premiums deductible?", a:"No. Premiums are not deductible when the business is beneficiary." },
+{ s:"Tax", q:"What is a MEC?", a:"A policy that fails the 7-pay test (overfunded). Once a MEC, always a MEC." },
+{ s:"Tax", q:"How are MEC distributions taxed?", a:"LIFO (interest first), loans included; 10% penalty before 59½." },
+{ s:"Tax", q:"FIFO vs. LIFO?", a:"Life insurance withdrawals are FIFO (premiums first). Annuities and MECs are LIFO." },
+{ s:"Social Security", q:"How many credits for fully insured?", a:"40 quarters (10 years)." },
+{ s:"Social Security", q:"Currently insured requirement?", a:"6 quarters in the 13-quarter period before death, disability or retirement." },
+{ s:"Social Security", q:"Social Security disability waiting period?", a:"5 months." },
+{ s:"Social Security", q:"Full retirement age?", a:"66, gradually increasing to 67; reduced benefits at 62." }
+];
+
+let deck = [...ALL_CARDS];
+let idx = 0, knew = 0, still = 0;
+let marked = new Set();
+
+function filterSection() {
+  const val = document.getElementById('sectionFilter').value;
+  deck = val === 'all' ? [...ALL_CARDS] : ALL_CARDS.filter(c => c.s === val);
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function render() {
+  if (!deck.length) return;
+  const card = deck[idx];
+  document.getElementById('sectionText').textContent = card.s;
+  document.getElementById('qText').textContent = card.q;
+  document.getElementById('aText').textContent = card.a;
+  document.getElementById('cardWrap').classList.remove('flipped');
+  document.getElementById('cardNum').textContent = idx + 1;
+  document.getElementById('cardTotal').textContent = deck.length;
+  document.getElementById('counter').textContent = (idx + 1) + ' / ' + deck.length;
+  document.getElementById('prevBtn').disabled = idx === 0;
+  document.getElementById('nextBtn').disabled = idx === deck.length - 1;
+  document.getElementById('prog').style.width = ((idx + 1) / deck.length * 100) + '%';
+  document.getElementById('knewCount').textContent = knew;
+  document.getElementById('stillCount').textContent = still;
+}
+
+function flip() { document.getElementById('cardWrap').classList.toggle('flipped'); }
+
+function markKnew() { if (!marked.has(idx)) { knew++; marked.add(idx); } next(); }
+function markLearning() { if (!marked.has(idx)) { still++; marked.add(idx); } next(); }
+
+function next() {
+  if (idx < deck.length - 1) { idx++; render(); } else { showDone(); }
+}
+function prev() { if (idx > 0) { idx--; render(); } }
+
+function shuffle() {
+  deck = [...ALL_CARDS].sort(() => Math.random() - .5);
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('sectionFilter').value = 'all';
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function resetProgress() {
+  deck = [...ALL_CARDS];
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('sectionFilter').value = 'all';
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function restart() { resetProgress(); }
+
+function reviewLearning() {
+  const learning = deck.filter((_, i) => marked.has(i) && still > 0);
+  deck = deck.filter((_, i) => marked.has(i));
+  if (!deck.length) deck = [...ALL_CARDS];
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function showDone() {
+  document.getElementById('doneStats').textContent =
+    'Knew it: ' + knew + ' · Still learning: ' + still + ' · Unmarked: ' + (deck.length - marked.size);
+  document.getElementById('doneScreen').classList.add('show');
+}
+
+render();
+</script>
+<a href="index.html" style="position:fixed;bottom:16px;left:16px;padding:8px 16px;background:#141414;border:1px solid #2a2a2a;border-radius:8px;color:#888;font-size:12px;font-family:-apple-system,sans-serif;text-decoration:none;z-index:999">← Home</a>
+</body>
+</html>

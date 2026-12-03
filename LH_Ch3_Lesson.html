@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L&amp;H — Ch3: Life Policy Provisions, Riders, and Options</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0a0a;color:#e2e2e2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem}
+  .deck{width:100%;max-width:680px}
+  .progress-bar{width:100%;height:3px;background:#1a1a1a;border-radius:2px;margin-bottom:1.5rem}
+  .progress-fill{height:3px;background:#5b8dee;border-radius:2px;transition:width .4s ease}
+  .card{background:#141414;border:1px solid #222;border-radius:20px;padding:2.2rem 2rem;min-height:360px;display:flex;flex-direction:column;justify-content:center;margin-bottom:1.2rem;position:relative}
+  .card-label{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#5b8dee;margin-bottom:.6rem}
+  .card-title{font-size:20px;font-weight:700;color:#fff;margin-bottom:.9rem;line-height:1.25}
+  .card-body{font-size:14px;color:#aaa;line-height:1.75}
+  .card-body strong{color:#e2e2e2;font-weight:600}
+  .card-body p+p{margin-top:.7rem}
+  .info-grid{display:flex;flex-direction:column;gap:8px;margin-top:.6rem}
+  .info-row{background:#1a1a1a;border:1px solid #242424;border-radius:10px;padding:10px 13px}
+  .info-label{font-size:11px;font-weight:600;color:#5b8dee;letter-spacing:.5px;margin-bottom:2px;text-transform:uppercase}
+  .info-val{font-size:13px;color:#bbb;line-height:1.5}
+  .know-this{background:#1c1500;border:2px solid #c8a84b;border-radius:12px;padding:13px 15px;margin-top:.8rem}
+  .know-this-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c8a84b;font-weight:700;margin-bottom:5px}
+  .know-this p{font-size:14px;color:#f0d080;line-height:1.6}
+  .warn-box{background:#1a1200;border:1px solid #3a2a00;border-radius:10px;padding:11px 13px;margin-top:.8rem}
+  .warn-box p{font-size:13px;color:#c8a84b;line-height:1.55}
+  .num-card{background:#0d1a2e;border:1px solid #1e3a6e;border-radius:10px;padding:11px 13px;display:flex;align-items:center;gap:12px}
+  .num-big{font-size:24px;font-weight:700;color:#5b8dee;flex-shrink:0;min-width:64px;text-align:center;line-height:1.1}
+  .num-desc{font-size:13px;color:#aaa;line-height:1.45}
+  .num-desc strong{color:#e2e2e2}
+  ul.bullet{padding-left:1.1rem;display:flex;flex-direction:column;gap:5px;margin-top:.4rem}
+  ul.bullet li{font-size:13px;color:#999;line-height:1.45}
+  ul.bullet li strong{color:#ddd}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:.6rem}
+  .mini-card{background:#1a1a1a;border:1px solid #242424;border-radius:9px;padding:9px 11px}
+  .mini-label{font-size:10px;color:#5b8dee;font-weight:600;letter-spacing:.5px;margin-bottom:2px;text-transform:uppercase}
+  .mini-val{font-size:12px;color:#bbb;line-height:1.4}
+  .slide-num{position:absolute;top:1.1rem;right:1.4rem;font-size:11px;color:#333}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .nav-btn{padding:11px 28px;font-size:14px;font-weight:500;cursor:pointer;border-radius:10px;border:1px solid #2a2a2a;background:#1a1a1a;color:#e2e2e2;transition:background .15s}
+  .nav-btn:hover{background:#252525}
+  .nav-btn:disabled{opacity:.3;cursor:default}
+  .nav-btn.primary{background:#0d1a2e;border-color:#1e3a6e;color:#5b8dee}
+  .nav-btn.primary:hover{background:#112244}
+  .counter{font-size:12px;color:#444;text-align:center;flex:1}
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+  <div class="card" id="card">
+    <div class="slide-num" id="slideNum"></div>
+    <div id="content"></div>
+  </div>
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="go(-1)">← Back</button>
+    <span class="counter" id="counter"></span>
+    <button class="nav-btn primary" id="nextBtn" onclick="go(1)">Next →</button>
+  </div>
+</div>
+<a href="index.html" style="position:fixed;bottom:16px;left:16px;padding:8px 16px;background:#141414;border:1px solid #2a2a2a;border-radius:8px;color:#888;font-size:12px;font-family:-apple-system,sans-serif;text-decoration:none;z-index:999">← Home</a>
+
+<script>
+const SLIDES = [
+{label:"Chapter 3 · Overview",title:"Provisions, riders and options",body:"<p><strong>Provisions</strong> state the rights and duties under the contract. <strong>Riders</strong> modify those provisions or add benefits. <strong>Options</strong> decide how cash values, dividends and death benefits are handled.</p><p>There is no standard life policy, but the <strong>NAIC</strong> standard provisions keep policies uniform.</p>"},
+{label:"Provisions · Core",title:"Entire contract, insuring clause, free look",body:"<div class=\"info-grid\"><div class=\"info-row\"><div class=\"info-label\">Entire contract</div><div class=\"info-val\">Policy + copy of the application + riders and amendments. Changes need both parties' agreement</div></div><div class=\"info-row\"><div class=\"info-label\">Insuring clause</div><div class=\"info-val\">The insurer's promise to pay; usually on the face page</div></div><div class=\"info-row\"><div class=\"info-label\">Free look</div><div class=\"info-val\"><strong>10 days from receipt</strong> (delivery) to return for a full refund; replacement may get longer</div></div><div class=\"info-row\"><div class=\"info-label\">Consideration</div><div class=\"info-val\">Insured: premium and application statements. Insurer: promise to pay</div></div></div>"},
+{label:"Provisions · Ownership",title:"Owner's rights and assignment",body:"<p>Only the <strong>policyowner</strong> has ownership rights: name or change the beneficiary, take living benefits, pick a payment option, assign the policy. The owner pays premiums and must have insurable interest at application.</p><div class=\"info-grid\"><div class=\"info-row\"><div class=\"info-label\">Absolute assignment</div><div class=\"info-val\">Complete, permanent transfer of all rights. New owner needs no insurable interest</div></div><div class=\"info-row\"><div class=\"info-label\">Collateral assignment</div><div class=\"info-val\">Partial, temporary transfer, usually to secure a loan; rights return when repaid</div></div></div><div class=\"know-this\"><div class=\"know-this-label\">Know This</div><p>The insurer's consent is not needed, but the insurer must be notified in writing.</p></div>"},
+{label:"Provisions · Beneficiaries",title:"Beneficiary designations",body:"<ul class=\"bullet\"><li>Can be a person, a class, the estate, or an entity such as a trust or charity. Needs no insurable interest</li><li>Primary has first claim; contingent gets paid only if the primary died before the insured</li><li>No living or named beneficiary: proceeds go to the <strong>insured's estate</strong></li><li><strong>Per capita</strong> (by the head): split among living named beneficiaries</li><li><strong>Per stirpes</strong> (by the bloodline): a deceased beneficiary's share goes to their heirs</li><li><strong>Revocable</strong>: owner can change anytime. <strong>Irrevocable</strong>: needs the beneficiary's written consent, which also blocks loans and assignment</li></ul>"},
+{label:"Provisions · Common disaster",title:"Simultaneous death and common disaster",body:"<p><strong>Uniform Simultaneous Death Law:</strong> if the insured and primary beneficiary die in the same accident with no evidence of who died first, proceeds are paid as if the <strong>primary beneficiary died first</strong>.</p><p><strong>Common Disaster Clause:</strong> same presumption even if the beneficiary outlives the insured by a set period, usually <strong>14 to 30 days</strong>. Proceeds go to the contingent beneficiary or the estate.</p>"},
+{label:"Provisions · Premiums",title:"Premiums, grace period, reinstatement",body:"<div class=\"info-grid\"><div class=\"info-row\"><div class=\"info-label\">Premium mode</div><div class=\"info-val\">Annual, semiannual, quarterly, monthly; anything but annual costs extra</div></div><div class=\"info-row\"><div class=\"info-label\">Grace period</div><div class=\"info-val\">Usually 30 or 31 days. Death during it: benefit paid minus the unpaid premium</div></div><div class=\"info-row\"><div class=\"info-label\">Reinstatement</div><div class=\"info-val\">Usually within <strong>3 years</strong> of lapse with evidence of insurability, back premiums plus interest; restores original values. A surrendered policy cannot be reinstated</div></div></div>"},
+{label:"Provisions · Contestability",title:"Incontestability, misstatement, loans",body:"<div class=\"info-grid\"><div class=\"info-row\"><div class=\"info-label\">Incontestability</div><div class=\"info-val\">After <strong>2 years</strong> in force, the insurer cannot deny a claim over application statements. Does not apply to nonpayment of premium; usually not to age, sex or identity</div></div><div class=\"info-row\"><div class=\"info-label\">Misstatement of age or gender</div><div class=\"info-val\">Benefits adjusted to what the premium would have bought at the correct age or gender</div></div><div class=\"info-row\"><div class=\"info-label\">Policy loans</div><div class=\"info-val\">Cash value policies only. Unpaid loans and interest come off the death benefit. Insurer may defer up to <strong>6 months</strong> (not for premiums); 30 days' notice before lapse; not taxable</div></div><div class=\"info-row\"><div class=\"info-label\">Automatic premium loan</div><div class=\"info-val\">Pays an overdue premium from cash value at the end of the grace period; must be elected in writing</div></div></div>"},
+{label:"Provisions · Exclusions",title:"Exclusions and suicide",body:"<ul class=\"bullet\"><li><strong>Aviation:</strong> fare-paying passengers and scheduled airline pilots covered; noncommercial pilots excluded or rated</li><li><strong>Hazardous occupations or hobbies:</strong> excluded or charged more</li><li><strong>Status clause:</strong> excludes all deaths while on active military duty</li><li><strong>Results clause:</strong> excludes death only as a result of an act of war</li><li><strong>Suicide:</strong> within the stated period only premiums are refunded; after it, the full benefit is paid</li></ul>"},
+{label:"Riders · Disability",title:"Disability riders",body:"<div class=\"info-grid\"><div class=\"info-row\"><div class=\"info-label\">Waiver of premium</div><div class=\"info-val\">Waives premium for total disability after a <strong>6-month</strong> waiting period, refunded back to the start; usually ends at 65. Own occupation for 2 years, then any suitable job</div></div><div class=\"info-row\"><div class=\"info-label\">Waiver of monthly deduction</div><div class=\"info-val\">Pays only the monthly deductions (universal and variable universal life)</div></div><div class=\"info-row\"><div class=\"info-label\">Disability income</div><div class=\"info-val\">Waives premium and pays a monthly income, a percentage of the face amount</div></div><div class=\"info-row\"><div class=\"info-label\">Payor benefit</div><div class=\"info-val\">Juvenile policies: waives premium if the payor dies or is disabled 6 months, until the child reaches an age like 21</div></div></div>"},
+{label:"Riders · Other insureds",title:"Spouse, children, family, change of insured",body:"<ul class=\"bullet\"><li><strong>Spouse term</strong>: usually expires at the spouse's age 65</li><li><strong>Children's term</strong>: one premium for all children; expires at 18 or 21; convertible without proof of insurability</li><li><strong>Family term</strong> = spouse term + children's term</li><li><strong>Substitute (change of) insured</strong>: swap the insured, e.g. a new key employee, subject to insurability</li></ul>"},
+{label:"Riders · Death benefit",title:"Riders that change the death benefit",body:"<div class=\"info-grid\"><div class=\"info-row\"><div class=\"info-label\">Accidental death</div><div class=\"info-val\">Double (or triple) indemnity; death within <strong>90 days</strong> of the accident; often ends at 65</div></div><div class=\"info-row\"><div class=\"info-label\">AD&D</div><div class=\"info-val\">Full principal for death or loss of two limbs or both eyes; capital sum (usually half) for one</div></div><div class=\"info-row\"><div class=\"info-label\">Guaranteed insurability</div><div class=\"info-val\">Buy more at set dates (usually every 3 years) or events at attained age, no proof; usually expires at age 40</div></div><div class=\"info-row\"><div class=\"info-label\">Return of premium</div><div class=\"info-val\">Increasing term; pays face amount plus premiums paid if death before a set age</div></div><div class=\"info-row\"><div class=\"info-label\">Accelerated benefit</div><div class=\"info-val\">Part of the death benefit early for terminal illness, LTC, ADLs and similar; usually 50%, up to 100%</div></div><div class=\"info-row\"><div class=\"info-label\">Cost of living</div><div class=\"info-val\">Raises the face amount with the CPI, no proof of insurability</div></div></div>"},
+{label:"Options · Nonforfeiture",title:"Nonforfeiture options",body:"<div class=\"info-grid\"><div class=\"info-row\"><div class=\"info-label\">Cash surrender</div><div class=\"info-val\">Take the cash value; coverage ends; gain over premiums is taxable; cannot be reinstated</div></div><div class=\"info-row\"><div class=\"info-label\">Extended term</div><div class=\"info-val\">Same face amount as term for as long as the cash value buys. <strong>Automatic option</strong></div></div><div class=\"info-row\"><div class=\"info-label\">Reduced paid-up</div><div class=\"info-val\">Cash value buys a smaller paid-up permanent policy</div></div></div><div class=\"know-this\"><div class=\"know-this-label\">Know This</div><p>Triggered by surrender or lapse. The policy must show a table of values for at least 20 years.</p></div>"},
+{label:"Options · Dividends",title:"Dividend options",body:"<p>Paid only on <strong>participating</strong> policies. A return of excess premium, so <strong>not taxable</strong>; never guaranteed. First dividend no later than the end of the third policy year.</p><div class=\"info-grid\"><div class=\"info-row\"><div class=\"info-label\">Cash</div><div class=\"info-val\">A check</div></div><div class=\"info-row\"><div class=\"info-label\">Reduction of premium</div><div class=\"info-val\">Lowers next year's premium</div></div><div class=\"info-row\"><div class=\"info-label\">Accumulation at interest</div><div class=\"info-val\">Interest is taxable</div></div><div class=\"info-row\"><div class=\"info-label\">Paid-up additions</div><div class=\"info-val\">Buys small paid-up policies; <strong>automatic</strong> option</div></div><div class=\"info-row\"><div class=\"info-label\">Paid-up option</div><div class=\"info-val\">Pays the policy up early</div></div><div class=\"info-row\"><div class=\"info-label\">One-year term</div><div class=\"info-val\">Buys extra one-year term</div></div></div>"},
+{label:"Options · Settlement",title:"Settlement options",body:"<div class=\"info-grid\"><div class=\"info-row\"><div class=\"info-label\">Cash (lump sum)</div><div class=\"info-val\"><strong>Automatic</strong>; principal generally not taxable</div></div><div class=\"info-row\"><div class=\"info-label\">Life income</div><div class=\"info-val\">Income the recipient cannot outlive; period certain or joint and survivor versions pay less</div></div><div class=\"info-row\"><div class=\"info-label\">Interest only</div><div class=\"info-val\">Insurer keeps principal and pays interest; temporary</div></div><div class=\"info-row\"><div class=\"info-label\">Fixed period</div><div class=\"info-val\">Set years; insurer sets the amount</div></div><div class=\"info-row\"><div class=\"info-label\">Fixed amount</div><div class=\"info-val\">Set dollar amount until proceeds run out</div></div></div><div class=\"know-this\"><div class=\"know-this-label\">Know This</div><p>The policyowner can choose and change the option; the beneficiary can't change it. If none is chosen, the beneficiary chooses at death.</p></div>"}
+];
+
+let cur = 0;
+
+function render() {
+  const s = SLIDES[cur];
+  document.getElementById('content').innerHTML =
+    `<div class="card-label">${s.label}</div><div class="card-title">${s.title}</div><div class="card-body">${s.body}</div>`;
+  document.getElementById('fill').style.width = ((cur + 1) / SLIDES.length * 100) + '%';
+  document.getElementById('counter').textContent = (cur + 1) + ' of ' + SLIDES.length;
+  document.getElementById('slideNum').textContent = (cur + 1) + ' / ' + SLIDES.length;
+  document.getElementById('prevBtn').disabled = cur === 0;
+  document.getElementById('nextBtn').textContent = cur === SLIDES.length - 1 ? '✓ Done' : 'Next →';
+  document.getElementById('nextBtn').onclick = cur === SLIDES.length - 1
+    ? () => window.location.href = 'index.html'
+    : () => go(1);
+}
+
+function go(dir) {
+  cur = Math.max(0, Math.min(SLIDES.length - 1, cur + dir));
+  render();
+}
+
+render();
+</script>
+</body>
+</html>

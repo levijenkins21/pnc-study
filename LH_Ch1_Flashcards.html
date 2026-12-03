@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L&amp;H — Ch1 Flashcards</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0a0a;color:#e2e2e2;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:1rem 1rem 4rem}
+  .top{width:100%;max-width:660px;margin-bottom:1rem}
+  .title{font-size:11px;letter-spacing:2px;color:#5b8dee;text-transform:uppercase;margin-bottom:4px}
+  h1{font-size:20px;font-weight:600;color:#fff;margin-bottom:.3rem}
+  .subtitle{font-size:12px;color:#555;margin-bottom:.8rem}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.7rem}
+  select{background:#1a1a1a;border:1px solid #2a2a2a;color:#e2e2e2;padding:7px 10px;border-radius:8px;font-size:13px;cursor:pointer}
+  .btn-sm{padding:7px 14px;font-size:12px;font-weight:500;cursor:pointer;border-radius:8px;border:1px solid #2a2a2a;background:#1a1a1a;color:#e2e2e2;transition:background .15s}
+  .btn-sm:hover{background:#222}
+  .prog-wrap{background:#1e1e1e;border-radius:2px;height:3px;margin-bottom:.4rem}
+  .prog-fill{height:3px;background:#5b8dee;border-radius:2px;transition:width .3s}
+  .stats{font-size:12px;color:#555;display:flex;gap:16px;margin-bottom:1rem}
+  .stat-val{color:#e2e2e2;font-weight:600}
+  .card-wrap{width:100%;max-width:660px;perspective:1200px;cursor:pointer;margin-bottom:1rem;user-select:none}
+  .card-inner{position:relative;min-height:300px;transition:transform .5s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d}
+  .card-wrap.flipped .card-inner{transform:rotateY(180deg)}
+  .face{position:absolute;width:100%;min-height:300px;border-radius:16px;padding:2rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+  .front{background:#141414;border:1px solid #222}
+  .back{background:#0d1a2e;border:1px solid #1e3a6e;transform:rotateY(180deg)}
+  .face-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#444;margin-bottom:.6rem}
+  .back .face-label{color:#1e3a6e}
+  .section-tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#5b8dee;margin-bottom:.5rem;text-align:center}
+  .q-text{font-size:16px;font-weight:500;color:#fff;line-height:1.5;text-align:center}
+  .a-text{font-size:15px;color:#ccc;line-height:1.65;text-align:center}
+  .nav-row{width:100%;max-width:660px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:1rem}
+  .counter{font-size:13px;color:#555;text-align:center;flex:1}
+  .nav-btn{padding:10px 22px;font-size:13px;font-weight:500;cursor:pointer;border-radius:8px;border:1px solid #2a2a2a;background:#1a1a1a;color:#e2e2e2;transition:background .15s}
+  .nav-btn:hover{background:#222}
+  .nav-btn:disabled{opacity:.3;cursor:default}
+  .know-row{width:100%;max-width:660px;display:none;gap:10px;margin-bottom:1rem}
+  .card-wrap.flipped ~ .know-row{display:flex}
+  .know-btn{flex:1;padding:11px;font-size:13px;font-weight:600;cursor:pointer;border-radius:10px;border:none;transition:opacity .15s}
+  .know-btn.yes{background:#0a2e0a;color:#4aaa4a;border:1px solid #1a4a1a}
+  .know-btn.no{background:#2e0a0a;color:#c05050;border:1px solid #4a1a1a}
+  .know-btn:hover{opacity:.8}
+  .done-screen{display:none;width:100%;max-width:660px;background:#141414;border:1px solid #222;border-radius:16px;padding:2rem;text-align:center}
+  .done-screen.show{display:block}
+  @media(max-width:480px){.q-text{font-size:14px}.a-text{font-size:13px}.face{padding:1.4rem}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="title">Life &amp; Health Exam · Chapter 1</div>
+  <h1>Chapter Flashcards</h1>
+  <div class="subtitle">Completing the Application, Underwriting, and Delivering the Policy</div>
+  <div class="controls">
+    <select id="sectionFilter" onchange="filterSection()">
+      <option value="all">All Topics</option>
+<option value="Concepts">Concepts</option>
+<option value="Contracts">Contracts</option>
+<option value="Application">Application</option>
+<option value="Underwriting">Underwriting</option>
+<option value="FCRA">FCRA</option>
+<option value="Delivery">Delivery</option>
+<option value="Federal">Federal</option>
+    </select>
+    <button class="btn-sm" onclick="shuffle()">🔀 Shuffle</button>
+    <button class="btn-sm" onclick="resetProgress()">↺ Reset</button>
+  </div>
+  <div class="prog-wrap"><div class="prog-fill" id="prog"></div></div>
+  <div class="stats">
+    <span>Card <span class="stat-val" id="cardNum">1</span> of <span class="stat-val" id="cardTotal">0</span></span>
+    <span>✓ <span class="stat-val" id="knewCount" style="color:#4aaa4a">0</span> knew it</span>
+    <span>✗ <span class="stat-val" id="stillCount" style="color:#c05050">0</span> still learning</span>
+  </div>
+</div>
+
+<div class="card-wrap" id="cardWrap" onclick="flip()">
+  <div class="card-inner">
+    <div class="face front">
+      <div class="face-label">Question — tap to reveal answer</div>
+      <div class="section-tag" id="sectionText"></div>
+      <div class="q-text" id="qText"></div>
+    </div>
+    <div class="face back">
+      <div class="face-label">Answer</div>
+      <div class="a-text" id="aText"></div>
+    </div>
+  </div>
+</div>
+
+<div class="know-row" id="knowRow">
+  <button class="know-btn yes" onclick="markKnew()">✓ Knew it</button>
+  <button class="know-btn no" onclick="markLearning()">✗ Still learning</button>
+</div>
+
+<div class="nav-row">
+  <button class="nav-btn" id="prevBtn" onclick="prev()">← Prev</button>
+  <span class="counter" id="counter"></span>
+  <button class="nav-btn" id="nextBtn" onclick="next()">Next →</button>
+</div>
+
+<div class="done-screen" id="doneScreen">
+  <div style="font-size:32px;margin-bottom:.5rem">🎉</div>
+  <div style="font-size:20px;font-weight:600;color:#fff;margin-bottom:.5rem">Deck complete!</div>
+  <div id="doneStats" style="font-size:14px;color:#aaa;margin-bottom:1.2rem"></div>
+  <button class="btn-sm" onclick="restart()" style="padding:10px 24px;font-size:14px">Start Over</button>
+  <button class="btn-sm" onclick="reviewLearning()" style="padding:10px 24px;font-size:14px;margin-left:8px">Review Still Learning</button>
+</div>
+
+<a href="LH_Dashboard.html" style="position:fixed;bottom:16px;left:16px;padding:8px 16px;background:#141414;border:1px solid #2a2a2a;border-radius:8px;color:#888;font-size:12px;font-family:-apple-system,sans-serif;text-decoration:none;z-index:999">← Home</a>
+
+<script>
+const ALL_CARDS = [
+{ s:"Concepts", q:"What is insurance?", a:"The transfer of risk of loss from an individual or business to an insurer, which spreads the cost over many insureds." },
+{ s:"Contracts", q:"What are the 4 elements of a legal contract?", a:"Agreement (offer and acceptance), consideration, competent parties, legal purpose." },
+{ s:"Contracts", q:"Who usually makes the offer in insurance, and when is it accepted?", a:"The applicant offers by submitting the application; the insurer accepts when the underwriter approves and issues the policy." },
+{ s:"Contracts", q:"What is the insured's consideration? The insurer's?", a:"Insured: premium and statements on the application. Insurer: the promise to pay losses." },
+{ s:"Contracts", q:"What is a contract of adhesion?", a:"One party (insurer) writes it; the other takes it or leaves it. Ambiguities favor the insured." },
+{ s:"Contracts", q:"What does aleatory mean?", a:"An exchange of unequal amounts: small premium for a large possible benefit." },
+{ s:"Contracts", q:"What is a unilateral contract?", a:"Only one party (the insurer) is legally bound to do anything." },
+{ s:"Contracts", q:"What is a conditional contract?", a:"Certain conditions, like paying premium and proof of loss, must be met before the insurer pays." },
+{ s:"Contracts", q:"Warranty vs. representation?", a:"Warranty: absolutely true, policy depends on it. Representation: true to the best of one's knowledge. Application answers are representations." },
+{ s:"Contracts", q:"What is a material misrepresentation?", a:"An untrue statement that would have changed the underwriting decision. Intentional = fraud." },
+{ s:"Application", q:"What is in Part 1 of the application?", a:"General information: name, age, occupation, existing policies and replacement, policy type and amount, beneficiary." },
+{ s:"Application", q:"What is in Part 2 of the application?", a:"Medical information: history, present health, family health." },
+{ s:"Application", q:"How should an agent correct a wrong answer on an application?", a:"Correct it and have the applicant initial it, or fill out a new application. Never erase or white out." },
+{ s:"Application", q:"A policy is issued with a question left blank. Result?", a:"The insurer is treated as having waived the answer and cannot deny coverage based on it." },
+{ s:"Application", q:"Who must sign the application?", a:"The agent and the proposed insured, plus the policyowner if different. A parent or guardian may sign for a minor." },
+{ s:"Application", q:"When does coverage start under a conditional receipt?", a:"The date of the application or medical exam, whichever is later, if the applicant is insurable as applied for." },
+{ s:"Application", q:"What is replacement?", a:"Terminating or letting an existing policy lapse and buying a new one." },
+{ s:"Underwriting", q:"What is the purpose of underwriting?", a:"To select risks and protect the insurer against adverse selection." },
+{ s:"Underwriting", q:"When must insurable interest exist in life insurance?", a:"At the time of application. It does not have to exist when the claim is paid." },
+{ s:"Underwriting", q:"Must a beneficiary have insurable interest?", a:"No." },
+{ s:"Underwriting", q:"What is STOLI?", a:"Stranger-originated life insurance: someone with no insurable interest buys a new policy to sell to an investor. Life settlements of existing policies are not STOLI." },
+{ s:"Underwriting", q:"What is the key source of underwriting information?", a:"The application." },
+{ s:"Underwriting", q:"Is the agent's report part of the contract?", a:"No. It is part of the application process only." },
+{ s:"Underwriting", q:"How does an investigative consumer report get its information?", a:"Interviews with the consumer's associates, friends and neighbors." },
+{ s:"Underwriting", q:"How soon must an applicant be told about an investigative consumer report?", a:"In writing within 3 days of the request. The insurer has 5 days to provide more information if asked." },
+{ s:"Underwriting", q:"Can an insurer decline someone solely because of an MIB report?", a:"No." },
+{ s:"Underwriting", q:"Who pays for a medical exam the insurer requires?", a:"The insurer." },
+{ s:"Underwriting", q:"What must an insurer do before requiring an HIV test?", a:"Disclose the test, get written consent on an approved form, and keep results confidential." },
+{ s:"Underwriting", q:"Under HIPAA, how far back can patients see who accessed their records?", a:"6 years." },
+{ s:"Underwriting", q:"What are the 3 risk classifications?", a:"Preferred, standard, substandard (rated)." },
+{ s:"FCRA", q:"Corrected report information goes to anyone who received it in the past…", a:"2 years." },
+{ s:"FCRA", q:"Under FCRA, what can't a report include for a life policy under $150,000?", a:"Bankruptcies over 10 years old, and civil suits, arrests or other negative information over 7 years old." },
+{ s:"Delivery", q:"When is a mailed policy legally delivered?", a:"When the insurer gives up control by mailing it." },
+{ s:"Delivery", q:"Buyer's guide vs. policy summary?", a:"Buyer's guide: generic information, before the initial premium. Policy summary: specifics of the policy issued, at delivery." },
+{ s:"Delivery", q:"What two things does an agent collect at delivery if no premium came with the application?", a:"The premium and a signed statement of good health." },
+{ s:"Federal", q:"What does Gramm-Leach-Bliley restrict?", a:"Disclosing nonpublic personal information to nonaffiliated third parties without disclosure and an opt-out." },
+{ s:"Federal", q:"What dollar amount triggers a suspicious activity report?", a:"$5,000 or more, when the transaction raises red flags." },
+{ s:"Federal", q:"How soon must a SAR be filed with FinCEN?", a:"Within 30 days of discovery." }
+];
+
+let deck = [...ALL_CARDS];
+let idx = 0, knew = 0, still = 0;
+let marked = new Set();
+
+function filterSection() {
+  const val = document.getElementById('sectionFilter').value;
+  deck = val === 'all' ? [...ALL_CARDS] : ALL_CARDS.filter(c => c.s === val);
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function render() {
+  if (!deck.length) return;
+  const card = deck[idx];
+  document.getElementById('sectionText').textContent = card.s;
+  document.getElementById('qText').textContent = card.q;
+  document.getElementById('aText').textContent = card.a;
+  document.getElementById('cardWrap').classList.remove('flipped');
+  document.getElementById('cardNum').textContent = idx + 1;
+  document.getElementById('cardTotal').textContent = deck.length;
+  document.getElementById('counter').textContent = (idx + 1) + ' / ' + deck.length;
+  document.getElementById('prevBtn').disabled = idx === 0;
+  document.getElementById('nextBtn').disabled = idx === deck.length - 1;
+  document.getElementById('prog').style.width = ((idx + 1) / deck.length * 100) + '%';
+  document.getElementById('knewCount').textContent = knew;
+  document.getElementById('stillCount').textContent = still;
+}
+
+function flip() { document.getElementById('cardWrap').classList.toggle('flipped'); }
+
+function markKnew() { if (!marked.has(idx)) { knew++; marked.add(idx); } next(); }
+function markLearning() { if (!marked.has(idx)) { still++; marked.add(idx); } next(); }
+
+function next() {
+  if (idx < deck.length - 1) { idx++; render(); } else { showDone(); }
+}
+function prev() { if (idx > 0) { idx--; render(); } }
+
+function shuffle() {
+  deck = [...ALL_CARDS].sort(() => Math.random() - .5);
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('sectionFilter').value = 'all';
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function resetProgress() {
+  deck = [...ALL_CARDS];
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('sectionFilter').value = 'all';
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function restart() { resetProgress(); }
+
+function reviewLearning() {
+  const learning = deck.filter((_, i) => marked.has(i) && still > 0);
+  deck = deck.filter((_, i) => marked.has(i));
+  if (!deck.length) deck = [...ALL_CARDS];
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function showDone() {
+  document.getElementById('doneStats').textContent =
+    'Knew it: ' + knew + ' · Still learning: ' + still + ' · Unmarked: ' + (deck.length - marked.size);
+  document.getElementById('doneScreen').classList.add('show');
+}
+
+render();
+</script>
+<a href="index.html" style="position:fixed;bottom:16px;left:16px;padding:8px 16px;background:#141414;border:1px solid #2a2a2a;border-radius:8px;color:#888;font-size:12px;font-family:-apple-system,sans-serif;text-decoration:none;z-index:999">← Home</a>
+</body>
+</html>

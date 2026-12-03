@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L&amp;H — Ch2 Flashcards</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0a0a;color:#e2e2e2;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:1rem 1rem 4rem}
+  .top{width:100%;max-width:660px;margin-bottom:1rem}
+  .title{font-size:11px;letter-spacing:2px;color:#5b8dee;text-transform:uppercase;margin-bottom:4px}
+  h1{font-size:20px;font-weight:600;color:#fff;margin-bottom:.3rem}
+  .subtitle{font-size:12px;color:#555;margin-bottom:.8rem}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.7rem}
+  select{background:#1a1a1a;border:1px solid #2a2a2a;color:#e2e2e2;padding:7px 10px;border-radius:8px;font-size:13px;cursor:pointer}
+  .btn-sm{padding:7px 14px;font-size:12px;font-weight:500;cursor:pointer;border-radius:8px;border:1px solid #2a2a2a;background:#1a1a1a;color:#e2e2e2;transition:background .15s}
+  .btn-sm:hover{background:#222}
+  .prog-wrap{background:#1e1e1e;border-radius:2px;height:3px;margin-bottom:.4rem}
+  .prog-fill{height:3px;background:#5b8dee;border-radius:2px;transition:width .3s}
+  .stats{font-size:12px;color:#555;display:flex;gap:16px;margin-bottom:1rem}
+  .stat-val{color:#e2e2e2;font-weight:600}
+  .card-wrap{width:100%;max-width:660px;perspective:1200px;cursor:pointer;margin-bottom:1rem;user-select:none}
+  .card-inner{position:relative;min-height:300px;transition:transform .5s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d}
+  .card-wrap.flipped .card-inner{transform:rotateY(180deg)}
+  .face{position:absolute;width:100%;min-height:300px;border-radius:16px;padding:2rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+  .front{background:#141414;border:1px solid #222}
+  .back{background:#0d1a2e;border:1px solid #1e3a6e;transform:rotateY(180deg)}
+  .face-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#444;margin-bottom:.6rem}
+  .back .face-label{color:#1e3a6e}
+  .section-tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#5b8dee;margin-bottom:.5rem;text-align:center}
+  .q-text{font-size:16px;font-weight:500;color:#fff;line-height:1.5;text-align:center}
+  .a-text{font-size:15px;color:#ccc;line-height:1.65;text-align:center}
+  .nav-row{width:100%;max-width:660px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:1rem}
+  .counter{font-size:13px;color:#555;text-align:center;flex:1}
+  .nav-btn{padding:10px 22px;font-size:13px;font-weight:500;cursor:pointer;border-radius:8px;border:1px solid #2a2a2a;background:#1a1a1a;color:#e2e2e2;transition:background .15s}
+  .nav-btn:hover{background:#222}
+  .nav-btn:disabled{opacity:.3;cursor:default}
+  .know-row{width:100%;max-width:660px;display:none;gap:10px;margin-bottom:1rem}
+  .card-wrap.flipped ~ .know-row{display:flex}
+  .know-btn{flex:1;padding:11px;font-size:13px;font-weight:600;cursor:pointer;border-radius:10px;border:none;transition:opacity .15s}
+  .know-btn.yes{background:#0a2e0a;color:#4aaa4a;border:1px solid #1a4a1a}
+  .know-btn.no{background:#2e0a0a;color:#c05050;border:1px solid #4a1a1a}
+  .know-btn:hover{opacity:.8}
+  .done-screen{display:none;width:100%;max-width:660px;background:#141414;border:1px solid #222;border-radius:16px;padding:2rem;text-align:center}
+  .done-screen.show{display:block}
+  @media(max-width:480px){.q-text{font-size:14px}.a-text{font-size:13px}.face{padding:1.4rem}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="title">Life &amp; Health Exam · Chapter 2</div>
+  <h1>Chapter Flashcards</h1>
+  <div class="subtitle">Types of Life Policies</div>
+  <div class="controls">
+    <select id="sectionFilter" onchange="filterSection()">
+      <option value="all">All Topics</option>
+<option value="Term">Term</option>
+<option value="Whole Life">Whole Life</option>
+<option value="Flexible">Flexible</option>
+<option value="Variable">Variable</option>
+<option value="Other">Other</option>
+<option value="Combination">Combination</option>
+<option value="Annuities">Annuities</option>
+    </select>
+    <button class="btn-sm" onclick="shuffle()">🔀 Shuffle</button>
+    <button class="btn-sm" onclick="resetProgress()">↺ Reset</button>
+  </div>
+  <div class="prog-wrap"><div class="prog-fill" id="prog"></div></div>
+  <div class="stats">
+    <span>Card <span class="stat-val" id="cardNum">1</span> of <span class="stat-val" id="cardTotal">0</span></span>
+    <span>✓ <span class="stat-val" id="knewCount" style="color:#4aaa4a">0</span> knew it</span>
+    <span>✗ <span class="stat-val" id="stillCount" style="color:#c05050">0</span> still learning</span>
+  </div>
+</div>
+
+<div class="card-wrap" id="cardWrap" onclick="flip()">
+  <div class="card-inner">
+    <div class="face front">
+      <div class="face-label">Question — tap to reveal answer</div>
+      <div class="section-tag" id="sectionText"></div>
+      <div class="q-text" id="qText"></div>
+    </div>
+    <div class="face back">
+      <div class="face-label">Answer</div>
+      <div class="a-text" id="aText"></div>
+    </div>
+  </div>
+</div>
+
+<div class="know-row" id="knowRow">
+  <button class="know-btn yes" onclick="markKnew()">✓ Knew it</button>
+  <button class="know-btn no" onclick="markLearning()">✗ Still learning</button>
+</div>
+
+<div class="nav-row">
+  <button class="nav-btn" id="prevBtn" onclick="prev()">← Prev</button>
+  <span class="counter" id="counter"></span>
+  <button class="nav-btn" id="nextBtn" onclick="next()">Next →</button>
+</div>
+
+<div class="done-screen" id="doneScreen">
+  <div style="font-size:32px;margin-bottom:.5rem">🎉</div>
+  <div style="font-size:20px;font-weight:600;color:#fff;margin-bottom:.5rem">Deck complete!</div>
+  <div id="doneStats" style="font-size:14px;color:#aaa;margin-bottom:1.2rem"></div>
+  <button class="btn-sm" onclick="restart()" style="padding:10px 24px;font-size:14px">Start Over</button>
+  <button class="btn-sm" onclick="reviewLearning()" style="padding:10px 24px;font-size:14px;margin-left:8px">Review Still Learning</button>
+</div>
+
+<a href="LH_Dashboard.html" style="position:fixed;bottom:16px;left:16px;padding:8px 16px;background:#141414;border:1px solid #2a2a2a;border-radius:8px;color:#888;font-size:12px;font-family:-apple-system,sans-serif;text-decoration:none;z-index:999">← Home</a>
+
+<script>
+const ALL_CARDS = [
+{ s:"Term", q:"What does term insurance provide?", a:"Temporary, pure death protection for a set period. No cash value; nothing paid if it expires." },
+{ s:"Term", q:"Which type of insurance gives the most coverage for the lowest premium?", a:"Term insurance." },
+{ s:"Term", q:"In level term, what is level?", a:"The death benefit (and the premium stays level during the term)." },
+{ s:"Term", q:"What happens to the premium in annually renewable term?", a:"It increases each year with attained age; renews without proof of insurability." },
+{ s:"Term", q:"What is decreasing term used for?", a:"Needs that shrink over time. Level premium, decreasing death benefit, usually not renewable." },
+{ s:"Term", q:"Renewable provision?", a:"Renew at expiration without evidence of insurability, at attained-age premium." },
+{ s:"Term", q:"Convertible provision?", a:"Convert term to permanent without evidence of insurability, at attained-age premium." },
+{ s:"Whole Life", q:"At what age does whole life endow?", a:"Age 100: cash value equals the face amount." },
+{ s:"Whole Life", q:"What is the whole life premium based on?", a:"Issue age. It stays level for life." },
+{ s:"Whole Life", q:"Which whole life form has the lowest annual premium?", a:"Straight (ordinary) life." },
+{ s:"Whole Life", q:"Limited-pay vs. straight life?", a:"Limited-pay is paid up early (20-pay, LP-65): higher premium, faster cash value." },
+{ s:"Whole Life", q:"What does single premium whole life provide?", a:"Paid up with one lump sum and immediate cash value." },
+{ s:"Flexible", q:"What can be adjusted in adjustable life?", a:"Premium, premium period, face amount, period of protection; can switch between term and whole life." },
+{ s:"Flexible", q:"What is universal life's generic name?", a:"Flexible premium adjustable life." },
+{ s:"Flexible", q:"What happens if a universal life premium is skipped?", a:"The cost is taken from the cash value; it lapses only if cash value is too small." },
+{ s:"Flexible", q:"What is the insurance component of universal life?", a:"Annually renewable term." },
+{ s:"Flexible", q:"Minimum vs. target premium?", a:"Minimum keeps it in force for the current year; target keeps it in force for life." },
+{ s:"Flexible", q:"Universal life Option A vs. Option B?", a:"A: level death benefit. B: increasing (face amount plus cash value)." },
+{ s:"Flexible", q:"What is the IRS corridor?", a:"A required gap between cash value and death benefit; without it the policy loses its tax treatment as life insurance." },
+{ s:"Variable", q:"Who bears investment risk in variable life?", a:"The policyowner. Assets are in a separate account." },
+{ s:"Variable", q:"What licenses are needed to sell variable life?", a:"State life license, securities license, and FINRA registration." },
+{ s:"Variable", q:"Who regulates variable products?", a:"The SEC and FINRA (federal) and the state insurance department." },
+{ s:"Other", q:"What is interest-sensitive whole life also called?", a:"Current assumption life." },
+{ s:"Other", q:"What is indexed life's cash value tied to?", a:"An equity index like the S&P 500, with a guaranteed minimum rate." },
+{ s:"Combination", q:"Joint life pays when?", a:"At the first death. Premium is based on a joint average age." },
+{ s:"Combination", q:"Survivorship life pays when, and why is it used?", a:"At the last death. Often to pay estate taxes." },
+{ s:"Annuities", q:"What does an annuity protect against?", a:"Outliving your money." },
+{ s:"Annuities", q:"Who must be a natural person in an annuity?", a:"The annuitant." },
+{ s:"Annuities", q:"Accumulation vs. annuitization period?", a:"Accumulation: money paid in, tax deferred. Annuitization: money paid out to the annuitant." },
+{ s:"Annuities", q:"What does the beneficiary receive if the annuitant dies during accumulation?", a:"The greater of the amount paid in or the cash value." },
+{ s:"Annuities", q:"Immediate vs. deferred annuity?", a:"Immediate: single premium, income within 1 year. Deferred: income after 1 year; single or periodic premium." },
+{ s:"Annuities", q:"Fixed vs. variable annuity?", a:"Fixed: guaranteed rate, general account. Variable: separate account, no guaranteed rate, a security." },
+{ s:"Annuities", q:"What is an indexed annuity?", a:"A fixed annuity with a guaranteed minimum rate whose credited rate is tied to an index like the S&P 500." },
+{ s:"Annuities", q:"Which payout option gives the highest monthly payment?", a:"Pure (straight) life." },
+{ s:"Annuities", q:"Cash refund vs. installment refund?", a:"Cash: beneficiary gets the unpaid principal in a lump sum. Installment: payments continue until principal is paid out." },
+{ s:"Annuities", q:"Fixed period vs. fixed amount?", a:"Fixed period: annuitant picks the time, insurer sets the amount. Fixed amount: annuitant picks the amount, insurer sets how long." }
+];
+
+let deck = [...ALL_CARDS];
+let idx = 0, knew = 0, still = 0;
+let marked = new Set();
+
+function filterSection() {
+  const val = document.getElementById('sectionFilter').value;
+  deck = val === 'all' ? [...ALL_CARDS] : ALL_CARDS.filter(c => c.s === val);
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function render() {
+  if (!deck.length) return;
+  const card = deck[idx];
+  document.getElementById('sectionText').textContent = card.s;
+  document.getElementById('qText').textContent = card.q;
+  document.getElementById('aText').textContent = card.a;
+  document.getElementById('cardWrap').classList.remove('flipped');
+  document.getElementById('cardNum').textContent = idx + 1;
+  document.getElementById('cardTotal').textContent = deck.length;
+  document.getElementById('counter').textContent = (idx + 1) + ' / ' + deck.length;
+  document.getElementById('prevBtn').disabled = idx === 0;
+  document.getElementById('nextBtn').disabled = idx === deck.length - 1;
+  document.getElementById('prog').style.width = ((idx + 1) / deck.length * 100) + '%';
+  document.getElementById('knewCount').textContent = knew;
+  document.getElementById('stillCount').textContent = still;
+}
+
+function flip() { document.getElementById('cardWrap').classList.toggle('flipped'); }
+
+function markKnew() { if (!marked.has(idx)) { knew++; marked.add(idx); } next(); }
+function markLearning() { if (!marked.has(idx)) { still++; marked.add(idx); } next(); }
+
+function next() {
+  if (idx < deck.length - 1) { idx++; render(); } else { showDone(); }
+}
+function prev() { if (idx > 0) { idx--; render(); } }
+
+function shuffle() {
+  deck = [...ALL_CARDS].sort(() => Math.random() - .5);
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('sectionFilter').value = 'all';
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function resetProgress() {
+  deck = [...ALL_CARDS];
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('sectionFilter').value = 'all';
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function restart() { resetProgress(); }
+
+function reviewLearning() {
+  const learning = deck.filter((_, i) => marked.has(i) && still > 0);
+  deck = deck.filter((_, i) => marked.has(i));
+  if (!deck.length) deck = [...ALL_CARDS];
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function showDone() {
+  document.getElementById('doneStats').textContent =
+    'Knew it: ' + knew + ' · Still learning: ' + still + ' · Unmarked: ' + (deck.length - marked.size);
+  document.getElementById('doneScreen').classList.add('show');
+}
+
+render();
+</script>
+<a href="index.html" style="position:fixed;bottom:16px;left:16px;padding:8px 16px;background:#141414;border:1px solid #2a2a2a;border-radius:8px;color:#888;font-size:12px;font-family:-apple-system,sans-serif;text-decoration:none;z-index:999">← Home</a>
+</body>
+</html>

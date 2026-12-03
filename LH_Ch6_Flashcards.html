@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L&amp;H — Ch6 Flashcards</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0a0a;color:#e2e2e2;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:1rem 1rem 4rem}
+  .top{width:100%;max-width:660px;margin-bottom:1rem}
+  .title{font-size:11px;letter-spacing:2px;color:#5b8dee;text-transform:uppercase;margin-bottom:4px}
+  h1{font-size:20px;font-weight:600;color:#fff;margin-bottom:.3rem}
+  .subtitle{font-size:12px;color:#555;margin-bottom:.8rem}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.7rem}
+  select{background:#1a1a1a;border:1px solid #2a2a2a;color:#e2e2e2;padding:7px 10px;border-radius:8px;font-size:13px;cursor:pointer}
+  .btn-sm{padding:7px 14px;font-size:12px;font-weight:500;cursor:pointer;border-radius:8px;border:1px solid #2a2a2a;background:#1a1a1a;color:#e2e2e2;transition:background .15s}
+  .btn-sm:hover{background:#222}
+  .prog-wrap{background:#1e1e1e;border-radius:2px;height:3px;margin-bottom:.4rem}
+  .prog-fill{height:3px;background:#5b8dee;border-radius:2px;transition:width .3s}
+  .stats{font-size:12px;color:#555;display:flex;gap:16px;margin-bottom:1rem}
+  .stat-val{color:#e2e2e2;font-weight:600}
+  .card-wrap{width:100%;max-width:660px;perspective:1200px;cursor:pointer;margin-bottom:1rem;user-select:none}
+  .card-inner{position:relative;min-height:300px;transition:transform .5s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d}
+  .card-wrap.flipped .card-inner{transform:rotateY(180deg)}
+  .face{position:absolute;width:100%;min-height:300px;border-radius:16px;padding:2rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+  .front{background:#141414;border:1px solid #222}
+  .back{background:#0d1a2e;border:1px solid #1e3a6e;transform:rotateY(180deg)}
+  .face-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#444;margin-bottom:.6rem}
+  .back .face-label{color:#1e3a6e}
+  .section-tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#5b8dee;margin-bottom:.5rem;text-align:center}
+  .q-text{font-size:16px;font-weight:500;color:#fff;line-height:1.5;text-align:center}
+  .a-text{font-size:15px;color:#ccc;line-height:1.65;text-align:center}
+  .nav-row{width:100%;max-width:660px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:1rem}
+  .counter{font-size:13px;color:#555;text-align:center;flex:1}
+  .nav-btn{padding:10px 22px;font-size:13px;font-weight:500;cursor:pointer;border-radius:8px;border:1px solid #2a2a2a;background:#1a1a1a;color:#e2e2e2;transition:background .15s}
+  .nav-btn:hover{background:#222}
+  .nav-btn:disabled{opacity:.3;cursor:default}
+  .know-row{width:100%;max-width:660px;display:none;gap:10px;margin-bottom:1rem}
+  .card-wrap.flipped ~ .know-row{display:flex}
+  .know-btn{flex:1;padding:11px;font-size:13px;font-weight:600;cursor:pointer;border-radius:10px;border:none;transition:opacity .15s}
+  .know-btn.yes{background:#0a2e0a;color:#4aaa4a;border:1px solid #1a4a1a}
+  .know-btn.no{background:#2e0a0a;color:#c05050;border:1px solid #4a1a1a}
+  .know-btn:hover{opacity:.8}
+  .done-screen{display:none;width:100%;max-width:660px;background:#141414;border:1px solid #222;border-radius:16px;padding:2rem;text-align:center}
+  .done-screen.show{display:block}
+  @media(max-width:480px){.q-text{font-size:14px}.a-text{font-size:13px}.face{padding:1.4rem}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="title">Life &amp; Health Exam · Chapter 6</div>
+  <h1>Chapter Flashcards</h1>
+  <div class="subtitle">Types of Accident and Health Policies</div>
+  <div class="controls">
+    <select id="sectionFilter" onchange="filterSection()">
+      <option value="all">All Topics</option>
+<option value="Medical">Medical</option>
+<option value="HMO">HMO</option>
+<option value="PPO">PPO</option>
+<option value="POS">POS</option>
+<option value="FSA">FSA</option>
+<option value="HSA">HSA</option>
+<option value="HRA">HRA</option>
+<option value="DI">DI</option>
+<option value="AD&amp;D">AD&amp;D</option>
+<option value="LTC">LTC</option>
+<option value="Group">Group</option>
+<option value="COBRA">COBRA</option>
+<option value="Limited">Limited</option>
+    </select>
+    <button class="btn-sm" onclick="shuffle()">🔀 Shuffle</button>
+    <button class="btn-sm" onclick="resetProgress()">↺ Reset</button>
+  </div>
+  <div class="prog-wrap"><div class="prog-fill" id="prog"></div></div>
+  <div class="stats">
+    <span>Card <span class="stat-val" id="cardNum">1</span> of <span class="stat-val" id="cardTotal">0</span></span>
+    <span>✓ <span class="stat-val" id="knewCount" style="color:#4aaa4a">0</span> knew it</span>
+    <span>✗ <span class="stat-val" id="stillCount" style="color:#c05050">0</span> still learning</span>
+  </div>
+</div>
+
+<div class="card-wrap" id="cardWrap" onclick="flip()">
+  <div class="card-inner">
+    <div class="face front">
+      <div class="face-label">Question — tap to reveal answer</div>
+      <div class="section-tag" id="sectionText"></div>
+      <div class="q-text" id="qText"></div>
+    </div>
+    <div class="face back">
+      <div class="face-label">Answer</div>
+      <div class="a-text" id="aText"></div>
+    </div>
+  </div>
+</div>
+
+<div class="know-row" id="knowRow">
+  <button class="know-btn yes" onclick="markKnew()">✓ Knew it</button>
+  <button class="know-btn no" onclick="markLearning()">✗ Still learning</button>
+</div>
+
+<div class="nav-row">
+  <button class="nav-btn" id="prevBtn" onclick="prev()">← Prev</button>
+  <span class="counter" id="counter"></span>
+  <button class="nav-btn" id="nextBtn" onclick="next()">Next →</button>
+</div>
+
+<div class="done-screen" id="doneScreen">
+  <div style="font-size:32px;margin-bottom:.5rem">🎉</div>
+  <div style="font-size:20px;font-weight:600;color:#fff;margin-bottom:.5rem">Deck complete!</div>
+  <div id="doneStats" style="font-size:14px;color:#aaa;margin-bottom:1.2rem"></div>
+  <button class="btn-sm" onclick="restart()" style="padding:10px 24px;font-size:14px">Start Over</button>
+  <button class="btn-sm" onclick="reviewLearning()" style="padding:10px 24px;font-size:14px;margin-left:8px">Review Still Learning</button>
+</div>
+
+<a href="LH_Dashboard.html" style="position:fixed;bottom:16px;left:16px;padding:8px 16px;background:#141414;border:1px solid #2a2a2a;border-radius:8px;color:#888;font-size:12px;font-family:-apple-system,sans-serif;text-decoration:none;z-index:999">← Home</a>
+
+<script>
+const ALL_CARDS = [
+{ s:"Medical", q:"Why are basic hospital, medical and surgical policies called first-dollar coverage?", a:"They have no deductible." },
+{ s:"Medical", q:"How does a relative value surgical schedule work?", a:"Each procedure has points; points × conversion factor = benefit." },
+{ s:"Medical", q:"What is a corridor deductible?", a:"The deductible paid between a basic policy's limits and supplemental major medical coverage." },
+{ s:"Medical", q:"Typical major medical features?", a:"Deductibles, coinsurance, large benefit maximums, lifetime per-person limit." },
+{ s:"HMO", q:"Main focus of an HMO?", a:"Preventive care." },
+{ s:"HMO", q:"How are HMOs paid?", a:"Prepaid, capitated: a flat amount per member per month." },
+{ s:"HMO", q:"Role of the primary care physician?", a:"Gatekeeper: specialist visits need a referral." },
+{ s:"HMO", q:"Does an HMO cover emergencies outside its service area?", a:"Yes." },
+{ s:"PPO", q:"How are PPO physicians paid?", a:"Fee for service at negotiated, reduced fees." },
+{ s:"PPO", q:"Does a PPO require a PCP referral?", a:"No. Members can see any preferred provider, even specialists." },
+{ s:"POS", q:"What is a POS plan?", a:"A combination of HMO and PPO; also called an open-ended HMO." },
+{ s:"FSA", q:"What is the use-or-lose rule?", a:"FSA funds don't carry past the plan year." },
+{ s:"FSA", q:"Dependent care FSA: qualifying child age?", a:"Under 13." },
+{ s:"HSA", q:"HSA eligibility?", a:"HDHP coverage, no other health coverage, not Medicare eligible, not someone's dependent." },
+{ s:"HSA", q:"Penalty for nonhealth HSA withdrawal before 65?", a:"Income tax plus 20%. After 65: tax only." },
+{ s:"HSA", q:"HSA catch-up contribution age?", a:"55 and older." },
+{ s:"HRA", q:"Who funds an HRA?", a:"Only the employer. It stays with the employer when the employee leaves." },
+{ s:"DI", q:"What is the elimination period?", a:"A time deductible from the start of disability until benefits begin." },
+{ s:"DI", q:"Longer elimination period effect on premium?", a:"Lower premium." },
+{ s:"DI", q:"When are benefits paid with a 90-day elimination period?", a:"Eligible day 91; first payment around day 121 (paid in arrears)." },
+{ s:"DI", q:"Probationary period applies to…", a:"Sickness only, not accidents." },
+{ s:"DI", q:"Accidental bodily injury vs. accidental means?", a:"Bodily injury: the result is unexpected (broader). Means: the cause must be unexpected." },
+{ s:"DI", q:"Presumptive disability conditions?", a:"Loss of use of two limbs, total and permanent blindness, loss of speech or hearing." },
+{ s:"DI", q:"Why don't insurers pay 100% of income?", a:"To discourage malingering." },
+{ s:"DI", q:"What does a Social Insurance Supplement rider cover?", a:"The Social Security waiting period, a Social Security denial, or a shortfall." },
+{ s:"DI", q:"Business overhead expense: what's not covered?", a:"The owner's own salary or income." },
+{ s:"DI", q:"BOE taxation?", a:"Premiums deductible; benefits taxable." },
+{ s:"DI", q:"Disability buyout: elimination period and taxation?", a:"1 to 2 years; premiums not deductible, benefits tax free; usually lump sum." },
+{ s:"DI", q:"Group vs. individual disability benefits?", a:"Group: percentage of income. Individual: flat amount." },
+{ s:"DI", q:"Group long-term disability benefit limit?", a:"Usually 60% of income, for more than 2 years." },
+{ s:"AD&D", q:"Principal sum vs. capital sum?", a:"Principal: full face amount for death. Capital: a percentage for dismemberment." },
+{ s:"AD&D", q:"Limited risk vs. special risk policy?", a:"Limited: only a named risk like travel. Special: unusual hazards like test-driving a race car." },
+{ s:"LTC", q:"Minimum LTC coverage period?", a:"12 consecutive months outside an acute care hospital unit." },
+{ s:"LTC", q:"Must LTC be renewable?", a:"Yes, guaranteed renewable; premiums can rise." },
+{ s:"LTC", q:"What are the ADLs?", a:"Bathing, dressing, toileting, transferring, continence, eating." },
+{ s:"LTC", q:"Skilled vs. intermediate vs. custodial care?", a:"Skilled: daily, medical personnel. Intermediate: occasional, stable conditions. Custodial: help with ADLs, can be nonmedical." },
+{ s:"LTC", q:"What is respite care?", a:"Relief for the family caregiver." },
+{ s:"LTC", q:"Can LTC exclude Alzheimer's?", a:"No. Organic cognitive disorders can't be excluded under the mental disorder exclusion." },
+{ s:"Group", q:"Association group requirements?", a:"100+ members, active 2 years, constitution and bylaws, annual meetings, formed for another purpose." },
+{ s:"Group", q:"Group health conversion window?", a:"31 days; not available after termination for gross misconduct." },
+{ s:"COBRA", q:"Which employers must offer COBRA?", a:"20 or more employees." },
+{ s:"COBRA", q:"COBRA length for termination or reduced hours?", a:"18 months." },
+{ s:"COBRA", q:"COBRA length for dependents after death or divorce?", a:"36 months." },
+{ s:"COBRA", q:"Maximum COBRA premium?", a:"102% of the group rate." },
+{ s:"Limited", q:"Hospital indemnity pays based on…", a:"Days confined, not actual expenses." },
+{ s:"Limited", q:"Critical illness pays when?", a:"A lump sum on diagnosis and survival of a covered illness." }
+];
+
+let deck = [...ALL_CARDS];
+let idx = 0, knew = 0, still = 0;
+let marked = new Set();
+
+function filterSection() {
+  const val = document.getElementById('sectionFilter').value;
+  deck = val === 'all' ? [...ALL_CARDS] : ALL_CARDS.filter(c => c.s === val);
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function render() {
+  if (!deck.length) return;
+  const card = deck[idx];
+  document.getElementById('sectionText').textContent = card.s;
+  document.getElementById('qText').textContent = card.q;
+  document.getElementById('aText').textContent = card.a;
+  document.getElementById('cardWrap').classList.remove('flipped');
+  document.getElementById('cardNum').textContent = idx + 1;
+  document.getElementById('cardTotal').textContent = deck.length;
+  document.getElementById('counter').textContent = (idx + 1) + ' / ' + deck.length;
+  document.getElementById('prevBtn').disabled = idx === 0;
+  document.getElementById('nextBtn').disabled = idx === deck.length - 1;
+  document.getElementById('prog').style.width = ((idx + 1) / deck.length * 100) + '%';
+  document.getElementById('knewCount').textContent = knew;
+  document.getElementById('stillCount').textContent = still;
+}
+
+function flip() { document.getElementById('cardWrap').classList.toggle('flipped'); }
+
+function markKnew() { if (!marked.has(idx)) { knew++; marked.add(idx); } next(); }
+function markLearning() { if (!marked.has(idx)) { still++; marked.add(idx); } next(); }
+
+function next() {
+  if (idx < deck.length - 1) { idx++; render(); } else { showDone(); }
+}
+function prev() { if (idx > 0) { idx--; render(); } }
+
+function shuffle() {
+  deck = [...ALL_CARDS].sort(() => Math.random() - .5);
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('sectionFilter').value = 'all';
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function resetProgress() {
+  deck = [...ALL_CARDS];
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('sectionFilter').value = 'all';
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function restart() { resetProgress(); }
+
+function reviewLearning() {
+  const learning = deck.filter((_, i) => marked.has(i) && still > 0);
+  deck = deck.filter((_, i) => marked.has(i));
+  if (!deck.length) deck = [...ALL_CARDS];
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function showDone() {
+  document.getElementById('doneStats').textContent =
+    'Knew it: ' + knew + ' · Still learning: ' + still + ' · Unmarked: ' + (deck.length - marked.size);
+  document.getElementById('doneScreen').classList.add('show');
+}
+
+render();
+</script>
+<a href="index.html" style="position:fixed;bottom:16px;left:16px;padding:8px 16px;background:#141414;border:1px solid #2a2a2a;border-radius:8px;color:#888;font-size:12px;font-family:-apple-system,sans-serif;text-decoration:none;z-index:999">← Home</a>
+</body>
+</html>

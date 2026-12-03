@@ -91,8 +91,8 @@ h1{font-size:22px;font-weight:600;color:#fff;margin-bottom:.8rem}
     </div>
     
     <div class="avail-info" id="availInfo">
-      <strong>Available now:</strong> 21 questions from Chapter 9.<br>
-      As you add chapters, the exam will draw from all available content.
+      <span id="availText"></span><br>
+      Practice from your notes, not the real exam. Every question is used once; none are repeated to reach the real exam length.
     </div>
     
     <button class="start-btn" onclick="startExam()">Start Exam</button>
@@ -141,17 +141,39 @@ let timerInterval;
 
 localStorage.setItem('lh_last_page', 'practice-exam.html');
 
+const EXAM_POOLS = {
+  life: ["LH_Ch1", "LH_Ch2", "LH_Ch3", "LH_Ch4", "LH_Ch9", "LH_Ch10"],
+  both: null
+};
+
+function poolKeys(type) {
+  return EXAM_POOLS[type] || Object.keys(window.QUESTION_BANKS || {});
+}
+
+function poolCount(type) {
+  return poolKeys(type).reduce((n, k) => n + ((window.QUESTION_BANKS || {})[k] || []).length, 0);
+}
+
+function showAvail() {
+  const label = examType === 'life' ? 'Life Producer: chapters 1, 2, 3, 4, 9 and 10' : 'Life & Health: all 11 chapters';
+  const n = poolCount(examType), target = examType === 'life' ? 84 : 140;
+  document.getElementById('availText').innerHTML = '<strong>This exam:</strong> ' + Math.min(n, target) + ' questions drawn fresh each time from ' + n + ' (' + label + ').';
+}
+
 function selectExam(type) {
   examType = type;
   document.querySelectorAll('.radio-opt').forEach(el => el.classList.remove('selected'));
   event.currentTarget.classList.add('selected');
+  showAvail();
 }
+
+showAvail();
 
 function startExam() {
   // Load all available questions
   questions = [];
-  for (let key in window.QUESTION_BANKS) {
-    questions.push(...window.QUESTION_BANKS[key].map(q => ({ ...q, chapter: key })));
+  for (const key of poolKeys(examType)) {
+    questions.push(...(window.QUESTION_BANKS[key] || []).map((q, qi) => ({ ...q, chapter: key, qi: qi })));
   }
   
   if (questions.length === 0) {
@@ -162,7 +184,7 @@ function startExam() {
   // Shuffle questions
   questions.sort(() => Math.random() - 0.5);
   
-  // Limit to available questions (note: real exam would have more)
+  // Real exam length, drawn fresh each time; never repeats a question
   const targetCount = examType === 'life' ? 84 : 140;
   if (questions.length > targetCount) questions = questions.slice(0, targetCount);
   
@@ -248,14 +270,34 @@ function finishExam() {
   
   const score = answers.filter((a, i) => a !== null && a === questions[i].correct).length;
   const answered = answers.filter(a => a !== null).length;
-  const pct = answered > 0 ? Math.round((score / answered) * 100) : 0;
+  const pct = Math.round((score / questions.length) * 100);
   
+  // Save wrong answers to the missed-questions deck
+  const CH_NAMES = {"LH_Ch1": "Chapter 1: Completing the Application, Underwriting, and Delivering the Policy", "LH_Ch2": "Chapter 2: Types of Life Policies", "LH_Ch3": "Chapter 3: Life Policy Provisions, Riders, and Options", "LH_Ch4": "Chapter 4: Retirement and Other Insurance Concepts", "LH_Ch5": "Chapter 5: Field Underwriting Procedures", "LH_Ch6": "Chapter 6: Types of Accident and Health Policies", "LH_Ch7": "Chapter 7: Accident and Health Policy Provisions", "LH_Ch8": "Chapter 8: Social Insurance and Other Health Insurance Concepts", "LH_Ch10": "Chapter 10: Kansas Statutes Pertinent to Life Insurance", "LH_Ch11": "Chapter 11: Kansas Statutes Pertinent to Accident and Health Insurance", "LH_Ch9": "Chapter 9: Kansas Statutes Common to All Lines"};
+  const missed = JSON.parse(localStorage.getItem('lh_missed') || '{}');
+  questions.forEach((q, i) => {
+    if (answers[i] === null || answers[i] === q.correct) return;
+    missed[q.chapter.replace('LH_', '') + '_Q' + q.qi] = {
+      chapter: q.chapter,
+      chapterName: CH_NAMES[q.chapter] || q.chapter,
+      questionIndex: q.qi,
+      question: q.q,
+      section: q.s,
+      choices: q.choices,
+      correct: q.correct,
+      userAnswer: answers[i],
+      explain: q.explain,
+      timestamp: Date.now()
+    };
+  });
+  localStorage.setItem('lh_missed', JSON.stringify(missed));
+
   // Save to history
   const history = JSON.parse(localStorage.getItem('lh_score_history') || '[]');
   history.push({
     examType: examType,
     score: score,
-    total: answered,
+    total: questions.length,
     totalQuestions: questions.length,
     percent: pct,
     duration: Math.round((endTime - startTime) / 1000),
@@ -264,9 +306,9 @@ function finishExam() {
   });
   localStorage.setItem('lh_score_history', JSON.stringify(history));
   
-  document.getElementById('scoreNum').textContent = score + '/' + answered;
+  document.getElementById('scoreNum').textContent = score + '/' + questions.length;
   document.getElementById('scoreNum').style.color = pct >= 70 ? '#4aaa4a' : pct >= 50 ? '#e8b84b' : '#c05050';
-  document.getElementById('scoreLabel').textContent = pct + '% correct' + (answered < questions.length ? ' (' + (questions.length - answered) + ' unanswered)' : '');
+  document.getElementById('scoreLabel').textContent = pct + '% correct' + (answered < questions.length ? ' (' + (questions.length - answered) + ' unanswered, counted wrong)' : '');
   
   let grade, color;
   if (pct >= 90) { grade = 'Outstanding — Exam Ready!'; color = '#4aaa4a'; }

@@ -260,17 +260,17 @@ body {
 <script src="question-banks.js"></script>
 <script>
 const CHAPTERS = [
-  { title: "Chapter 1",  prefix: "LH_Ch1" },
-  { title: "Chapter 2",  prefix: "LH_Ch2" },
-  { title: "Chapter 3",  prefix: "LH_Ch3" },
-  { title: "Chapter 4",  prefix: "LH_Ch4" },
-  { title: "Chapter 5",  prefix: "LH_Ch5" },
-  { title: "Chapter 6",  prefix: "LH_Ch6" },
-  { title: "Chapter 7",  prefix: "LH_Ch7" },
-  { title: "Chapter 8",  prefix: "LH_Ch8" },
+  { title: "Chapter 1",  prefix: "LH_Ch1", name: "Completing the Application, Underwriting, and Delivering the Policy" },
+  { title: "Chapter 2",  prefix: "LH_Ch2", name: "Types of Life Policies" },
+  { title: "Chapter 3",  prefix: "LH_Ch3", name: "Life Policy Provisions, Riders, and Options" },
+  { title: "Chapter 4",  prefix: "LH_Ch4", name: "Retirement and Other Insurance Concepts" },
+  { title: "Chapter 5",  prefix: "LH_Ch5", name: "Field Underwriting Procedures" },
+  { title: "Chapter 6",  prefix: "LH_Ch6", name: "Types of Accident and Health Policies" },
+  { title: "Chapter 7",  prefix: "LH_Ch7", name: "Accident and Health Policy Provisions" },
+  { title: "Chapter 8",  prefix: "LH_Ch8", name: "Social Insurance and Other Health Insurance Concepts" },
   { title: "Chapter 9",  prefix: "LH_Ch9", name: "Kansas Statutes Common to All Lines" },
-  { title: "Chapter 10", prefix: "LH_Ch10" },
-  { title: "Chapter 11", prefix: "LH_Ch11" },
+  { title: "Chapter 10", prefix: "LH_Ch10", name: "Kansas Statutes Pertinent to Life Insurance" },
+  { title: "Chapter 11", prefix: "LH_Ch11", name: "Kansas Statutes Pertinent to Accident and Health Insurance" },
   { title: "Key Facts",  files: [{ label: "Key Facts", file: "LH_KeyFacts.html" }] },
   { title: "Kansas Law", files: [{ label: "Kansas Law", file: "LH_KansasLaw.html" }] }
 ];
@@ -282,9 +282,39 @@ const SLOT_LABELS = [
 ];
 
 const LH_PAGES = [
+  "LH_Ch1_Lesson.html",
+  "LH_Ch1_Flashcards.html",
+  "LH_Ch1_Quiz.html",
+  "LH_Ch2_Lesson.html",
+  "LH_Ch2_Flashcards.html",
+  "LH_Ch2_Quiz.html",
+  "LH_Ch3_Lesson.html",
+  "LH_Ch3_Flashcards.html",
+  "LH_Ch3_Quiz.html",
+  "LH_Ch4_Lesson.html",
+  "LH_Ch4_Flashcards.html",
+  "LH_Ch4_Quiz.html",
+  "LH_Ch5_Lesson.html",
+  "LH_Ch5_Flashcards.html",
+  "LH_Ch5_Quiz.html",
+  "LH_Ch6_Lesson.html",
+  "LH_Ch6_Flashcards.html",
+  "LH_Ch6_Quiz.html",
+  "LH_Ch7_Lesson.html",
+  "LH_Ch7_Flashcards.html",
+  "LH_Ch7_Quiz.html",
+  "LH_Ch8_Lesson.html",
+  "LH_Ch8_Flashcards.html",
+  "LH_Ch8_Quiz.html",
   "LH_Ch9_Lesson.html",
   "LH_Ch9_Flashcards.html",
-  "LH_Ch9_Quiz.html"
+  "LH_Ch9_Quiz.html",
+  "LH_Ch10_Lesson.html",
+  "LH_Ch10_Flashcards.html",
+  "LH_Ch10_Quiz.html",
+  "LH_Ch11_Lesson.html",
+  "LH_Ch11_Flashcards.html",
+  "LH_Ch11_Quiz.html"
 ];
 
 function existingSet() { return new Set(LH_PAGES); }

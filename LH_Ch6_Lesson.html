@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L&amp;H — Ch6: Types of Accident and Health Policies</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0a0a;color:#e2e2e2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem}
+  .deck{width:100%;max-width:680px}
+  .progress-bar{width:100%;height:3px;background:#1a1a1a;border-radius:2px;margin-bottom:1.5rem}
+  .progress-fill{height:3px;background:#5b8dee;border-radius:2px;transition:width .4s ease}
+  .card{background:#141414;border:1px solid #222;border-radius:20px;padding:2.2rem 2rem;min-height:360px;display:flex;flex-direction:column;justify-content:center;margin-bottom:1.2rem;position:relative}
+  .card-label{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#5b8dee;margin-bottom:.6rem}
+  .card-title{font-size:20px;font-weight:700;color:#fff;margin-bottom:.9rem;line-height:1.25}
+  .card-body{font-size:14px;color:#aaa;line-height:1.75}
+  .card-body strong{color:#e2e2e2;font-weight:600}
+  .card-body p+p{margin-top:.7rem}
+  .info-grid{display:flex;flex-direction:column;gap:8px;margin-top:.6rem}
+  .info-row{background:#1a1a1a;border:1px solid #242424;border-radius:10px;padding:10px 13px}
+  .info-label{font-size:11px;font-weight:600;color:#5b8dee;letter-spacing:.5px;margin-bottom:2px;text-transform:uppercase}
+  .info-val{font-size:13px;color:#bbb;line-height:1.5}
+  .know-this{background:#1c1500;border:2px solid #c8a84b;border-radius:12px;padding:13px 15px;margin-top:.8rem}
+  .know-this-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#c8a84b;font-weight:700;margin-bottom:5px}
+  .know-this p{font-size:14px;color:#f0d080;line-height:1.6}
+  .warn-box{background:#1a1200;border:1px solid #3a2a00;border-radius:10px;padding:11px 13px;margin-top:.8rem}
+  .warn-box p{font-size:13px;color:#c8a84b;line-height:1.55}
+  .num-card{background:#0d1a2e;border:1px solid #1e3a6e;border-radius:10px;padding:11px 13px;display:flex;align-items:center;gap:12px}
+  .num-big{font-size:24px;font-weight:700;color:#5b8dee;flex-shrink:0;min-width:64px;text-align:center;line-height:1.1}
+  .num-desc{font-size:13px;color:#aaa;line-height:1.45}
+  .num-desc strong{color:#e2e2e2}
+  ul.bullet{padding-left:1.1rem;display:flex;flex-direction:column;gap:5px;margin-top:.4rem}
+  ul.bullet li{font-size:13px;color:#999;line-height:1.45}
+  ul.bullet li strong{color:#ddd}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:.6rem}
+  .mini-card{background:#1a1a1a;border:1px solid #242424;border-radius:9px;padding:9px 11px}
+  .mini-label{font-size:10px;color:#5b8dee;font-weight:600;letter-spacing:.5px;margin-bottom:2px;text-transform:uppercase}
+  .mini-val{font-size:12px;color:#bbb;line-height:1.4}
+  .slide-num{position:absolute;top:1.1rem;right:1.4rem;font-size:11px;color:#333}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .nav-btn{padding:11px 28px;font-size:14px;font-weight:500;cursor:pointer;border-radius:10px;border:1px solid #2a2a2a;background:#1a1a1a;color:#e2e2e2;transition:background .15s}
+  .nav-btn:hover{background:#252525}
+  .nav-btn:disabled{opacity:.3;cursor:default}
+  .nav-btn.primary{background:#0d1a2e;border-color:#1e3a6e;color:#5b8dee}
+  .nav-btn.primary:hover{background:#112244}
+  .counter{font-size:12px;color:#444;text-align:center;flex:1}
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+  <div class="card" id="card">
+    <div class="slide-num" id="slideNum"></div>
+    <div id="content"></div>
+  </div>
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="go(-1)">← Back</button>
+    <span class="counter" id="counter"></span>
+    <button class="nav-btn primary" id="nextBtn" onclick="go(1)">Next →</button>
+  </div>
+</div>
+<a href="index.html" style="position:fixed;bottom:16px;left:16px;padding:8px 16px;background:#141414;border:1px solid #2a2a2a;border-radius:8px;color:#888;font-size:12px;font-family:-apple-system,sans-serif;text-decoration:none;z-index:999">← Home</a>
+
+<script>
+const SLIDES = [
+{label:"Chapter 6 · Overview",title:"The kinds of health coverage",body:"<p>Medical expense plans (basic, major medical, HMO, PPO, POS), tax-favored accounts (FSA, HSA, HRA), disability income, AD&D, long-term care, group coverage with conversion and COBRA, and limited policies.</p>"},
+{label:"Medical Expense · Basic",title:"Basic hospital, medical and surgical",body:"<ul class=\"bullet\"><li><strong>First-dollar coverage</strong>: no deductible, but limited benefits</li><li><strong>Hospital</strong>: room and board up to a daily dollar limit for a set number of days, plus miscellaneous expenses (lab, x-ray, drugs, operating room)</li><li><strong>Medical</strong>: nonsurgical physician services, usually hospital visits</li><li><strong>Surgical</strong>: surgeon and anesthesiologist fees from a surgical schedule</li></ul><div class=\"know-this\"><div class=\"know-this-label\">Know This</div><p>Relative value schedule: points × conversion factor. 200 points × 10 = $2,000.</p></div>"},
+{label:"Medical Expense · Major",title:"Major medical",body:"<p>Broad coverage under one policy for large, catastrophic and prolonged expenses, with a lifetime per-person limit. Usually has <strong>deductibles, coinsurance and large maximums</strong>.</p><div class=\"info-grid\"><div class=\"info-row\"><div class=\"info-label\">Supplemental major medical</div><div class=\"info-val\">Picks up after a basic policy; the insured pays a <strong>corridor deductible</strong> between the two</div></div><div class=\"info-row\"><div class=\"info-label\">Comprehensive major medical</div><div class=\"info-val\">Basic and major medical in a single plan</div></div></div>"},
+{label:"Managed Care · HMO",title:"Health maintenance organizations",body:"<ul class=\"bullet\"><li>Focus on <strong>preventive care</strong></li><li>Provides <strong>services</strong> instead of reimbursement; both finances and delivers care</li><li>Limited service area; limited choice of providers</li><li>Small copayments, usually no deductible</li><li>Prepaid, <strong>capitated</strong>: a flat monthly amount per member</li><li>Primary care physician is the <strong>gatekeeper</strong>; specialists need a referral</li><li>Emergency care covered in or out of the service area</li></ul>"},
+{label:"Managed Care · PPO and POS",title:"PPOs and point-of-service plans",body:"<div class=\"info-grid\"><div class=\"info-row\"><div class=\"info-label\">PPO</div><div class=\"info-val\">Physicians paid fee-for-service at negotiated rates. Members may use any provider; in-network costs less (e.g. 90% vs. 70%). No PCP required</div></div><div class=\"info-row\"><div class=\"info-label\">POS</div><div class=\"info-val\">Combination of HMO and PPO; a gatekeeper network, but members can go out of network at higher cost. Also called an open-ended HMO</div></div></div><div class=\"know-this\"><div class=\"know-this-label\">Know This</div><p>In network = lower out-of-pocket costs. Out of network = higher.</p></div>"},
+{label:"Accounts · FSA",title:"Flexible spending accounts",body:"<ul class=\"bullet\"><li>Cafeteria plan funded by <strong>pre-tax salary reduction</strong> and employer contributions</li><li>Health care account and dependent care account</li><li><strong>Use-or-lose</strong>: no balance carries past the plan year</li><li>Free of federal income and FICA taxes</li><li>Dependent care: child under 13, or spouse or dependent unable to care for themselves</li><li>Changes only at open enrollment or a qualifying life event</li></ul>"},
+{label:"Accounts · HSA and HRA",title:"HDHPs, HSAs and HRAs",body:"<div class=\"info-grid\"><div class=\"info-row\"><div class=\"info-label\">HDHP</div><div class=\"info-val\">Higher deductible and out-of-pocket limits, lower premium; deductible applies except for preventive care</div></div><div class=\"info-row\"><div class=\"info-label\">HSA eligibility</div><div class=\"info-val\">Covered by an HDHP, no other health coverage, not eligible for Medicare, not a dependent on someone's return</div></div><div class=\"info-row\"><div class=\"info-label\">HSA tax</div><div class=\"info-val\">Deductible contributions; extra catch-up at 55+; nonhealth withdrawal before 65: tax + <strong>20% penalty</strong>; after 65: tax only</div></div><div class=\"info-row\"><div class=\"info-label\">HRA</div><div class=\"info-val\">Employer-funded only; deductible to employer; not taxable to employee; no statutory limit; can roll over; stays with the employer</div></div></div>"},
+{label:"Disability Income · Terms",title:"Disability income basics",body:"<div class=\"info-grid\"><div class=\"info-row\"><div class=\"info-label\">Elimination period</div><div class=\"info-val\">Time deductible, typically 30 to 180 days; longer = lower premium. Paid in arrears: 90-day elimination, first check about day 121</div></div><div class=\"info-row\"><div class=\"info-label\">Probationary period</div><div class=\"info-val\">Often 10 to 30 days from issue; applies to <strong>sickness only</strong></div></div><div class=\"info-row\"><div class=\"info-label\">Benefit period</div><div class=\"info-val\">1, 2, 5 years, to 65, or lifetime; longer = higher premium</div></div><div class=\"info-row\"><div class=\"info-label\">Accidental bodily injury vs. accidental means</div><div class=\"info-val\">Bodily injury (unexpected result) is broader than means (unexpected cause)</div></div><div class=\"info-row\"><div class=\"info-label\">Presumptive disability</div><div class=\"info-val\">Loss of use of two limbs, total blindness, loss of speech or hearing = full benefits</div></div><div class=\"info-row\"><div class=\"info-label\">Benefit limit</div><div class=\"info-val\">Roughly 66% of earnings, to discourage malingering</div></div></div>"},
+{label:"Disability Income · More",title:"Riders, exclusions and business policies",body:"<ul class=\"bullet\"><li><strong>Social Insurance Supplement</strong>: pays during Social Security's 5-month wait, if Social Security denies, or the difference if it pays less</li><li>Usual exclusions: war, military, self-inflicted injury, overseas residence, committing a felony</li><li><strong>Business overhead expense</strong>: reimburses rent, utilities, salaries (not the owner's income); 15 to 30 day elimination; 1 to 2 years. Premiums deductible, benefits taxable</li><li><strong>Disability buyout</strong>: long elimination (1 to 2 years), lump sum. Premiums not deductible, benefits tax free</li><li><strong>Key person disability</strong>: business owns, pays and is beneficiary; written consent needed</li></ul>"},
+{label:"Disability Income · Group",title:"Group vs. individual disability",body:"<div class=\"info-grid\"><div class=\"info-row\"><div class=\"info-label\">Benefit basis</div><div class=\"info-val\">Group: percentage of income. Individual: flat amount</div></div><div class=\"info-row\"><div class=\"info-label\">Group short-term</div><div class=\"info-val\">13 to 52 weeks (26 most common), 50% to 100% of income</div></div><div class=\"info-row\"><div class=\"info-label\">Group long-term</div><div class=\"info-val\">Over 2 years, usually up to 60% of income</div></div><div class=\"info-row\"><div class=\"info-label\">Eligibility</div><div class=\"info-val\">Usually after 30 to 90 days on the job</div></div></div>"},
+{label:"AD&D",title:"Accidental death and dismemberment",body:"<p>Pure accident insurance. <strong>Principal sum</strong> (100%) for accidental death, both eyes, or two or more limbs. <strong>Capital sum</strong> (a percentage, e.g. 50%) for one hand or foot. Death must occur within <strong>90 days</strong> of the accident.</p><div class=\"info-grid\"><div class=\"info-row\"><div class=\"info-label\">Limited risk</div><div class=\"info-val\">Only a named risk, like a travel accident policy</div></div><div class=\"info-row\"><div class=\"info-label\">Special risk</div><div class=\"info-val\">Unusual hazards, like a race car driver testing a car</div></div></div>"},
+{label:"Long-Term Care",title:"Long-term care",body:"<ul class=\"bullet\"><li>Must cover at least <strong>12 consecutive months</strong> outside an acute care hospital unit</li><li>Elimination period 0 to 365 days; benefit period usually 2 to 5 years</li><li>Usually a fixed daily amount regardless of actual cost</li><li><strong>Guaranteed renewable</strong>; premiums can rise</li><li>Can't cancel for age or deteriorating health, or cover only skilled care</li><li>May exclude mental disorders <strong>except</strong> organic ones like Alzheimer's</li><li>Benefits triggered by inability to perform ADLs: bathing, dressing, toileting, transferring, continence, eating</li></ul><div class=\"info-grid\"><div class=\"info-row\"><div class=\"info-label\">Skilled</div><div class=\"info-val\">Daily, by medical personnel under a physician</div></div><div class=\"info-row\"><div class=\"info-label\">Intermediate</div><div class=\"info-val\">Occasional, for stable conditions</div></div><div class=\"info-row\"><div class=\"info-label\">Custodial</div><div class=\"info-val\">Help with ADLs; nonmedical people can provide it</div></div></div>"},
+{label:"Group Health",title:"Group health, conversion and COBRA",body:"<ul class=\"bullet\"><li>Group must exist for a purpose other than insurance; association groups need 100+ members, 2 years active, bylaws, annual meetings</li><li>Every eligible member covered; no evidence of insurability</li><li><strong>Conversion</strong>: within <strong>31 days</strong>, no proof of insurability (not for gross misconduct)</li></ul><div class=\"info-grid\"><div class=\"info-row\"><div class=\"info-label\">COBRA applies to</div><div class=\"info-val\">Employers with 20+ employees; group health only, not life</div></div><div class=\"info-row\"><div class=\"info-label\">18 months</div><div class=\"info-val\">Termination (not gross misconduct) or cut to part time</div></div><div class=\"info-row\"><div class=\"info-label\">36 months</div><div class=\"info-val\">Dependents after death, divorce or legal separation</div></div><div class=\"info-row\"><div class=\"info-label\">Election</div><div class=\"info-val\">Within 60 days; premium up to 102%</div></div></div>"},
+{label:"Limited Policies",title:"Other limited policies",body:"<div class=\"info-grid\"><div class=\"info-row\"><div class=\"info-label\">Short-term medical</div><div class=\"info-val\">Temporary coverage for people in transition; not regulated by the ACA</div></div><div class=\"info-row\"><div class=\"info-label\">Accident only</div><div class=\"info-val\">Accidents, not sickness</div></div><div class=\"info-row\"><div class=\"info-label\">Critical illness</div><div class=\"info-val\">Lump sum on diagnosis and survival of covered illnesses</div></div><div class=\"info-row\"><div class=\"info-label\">Cancer</div><div class=\"info-val\">Lump sum on first cancer diagnosis; spend it any way</div></div><div class=\"info-row\"><div class=\"info-label\">Hospital indemnity</div><div class=\"info-val\">Fixed amount per day confined, unrelated to expenses</div></div><div class=\"info-row\"><div class=\"info-label\">Dental</div><div class=\"info-val\">Includes preventive care; pediatric dental is an ACA essential benefit (18 or younger)</div></div><div class=\"info-row\"><div class=\"info-label\">Vision</div><div class=\"info-val\">Usually one exam and one pair of glasses per 12 months; pediatric vision mandatory</div></div></div>"}
+];
+
+let cur = 0;
+
+function render() {
+  const s = SLIDES[cur];
+  document.getElementById('content').innerHTML =
+    `<div class="card-label">${s.label}</div><div class="card-title">${s.title}</div><div class="card-body">${s.body}</div>`;
+  document.getElementById('fill').style.width = ((cur + 1) / SLIDES.length * 100) + '%';
+  document.getElementById('counter').textContent = (cur + 1) + ' of ' + SLIDES.length;
+  document.getElementById('slideNum').textContent = (cur + 1) + ' / ' + SLIDES.length;
+  document.getElementById('prevBtn').disabled = cur === 0;
+  document.getElementById('nextBtn').textContent = cur === SLIDES.length - 1 ? '✓ Done' : 'Next →';
+  document.getElementById('nextBtn').onclick = cur === SLIDES.length - 1
+    ? () => window.location.href = 'index.html'
+    : () => go(1);
+}
+
+function go(dir) {
+  cur = Math.max(0, Math.min(SLIDES.length - 1, cur + dir));
+  render();
+}
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L&amp;H — Ch10 Flashcards</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0a0a;color:#e2e2e2;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:1rem 1rem 4rem}
+  .top{width:100%;max-width:660px;margin-bottom:1rem}
+  .title{font-size:11px;letter-spacing:2px;color:#5b8dee;text-transform:uppercase;margin-bottom:4px}
+  h1{font-size:20px;font-weight:600;color:#fff;margin-bottom:.3rem}
+  .subtitle{font-size:12px;color:#555;margin-bottom:.8rem}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.7rem}
+  select{background:#1a1a1a;border:1px solid #2a2a2a;color:#e2e2e2;padding:7px 10px;border-radius:8px;font-size:13px;cursor:pointer}
+  .btn-sm{padding:7px 14px;font-size:12px;font-weight:500;cursor:pointer;border-radius:8px;border:1px solid #2a2a2a;background:#1a1a1a;color:#e2e2e2;transition:background .15s}
+  .btn-sm:hover{background:#222}
+  .prog-wrap{background:#1e1e1e;border-radius:2px;height:3px;margin-bottom:.4rem}
+  .prog-fill{height:3px;background:#5b8dee;border-radius:2px;transition:width .3s}
+  .stats{font-size:12px;color:#555;display:flex;gap:16px;margin-bottom:1rem}
+  .stat-val{color:#e2e2e2;font-weight:600}
+  .card-wrap{width:100%;max-width:660px;perspective:1200px;cursor:pointer;margin-bottom:1rem;user-select:none}
+  .card-inner{position:relative;min-height:300px;transition:transform .5s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d}
+  .card-wrap.flipped .card-inner{transform:rotateY(180deg)}
+  .face{position:absolute;width:100%;min-height:300px;border-radius:16px;padding:2rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+  .front{background:#141414;border:1px solid #222}
+  .back{background:#0d1a2e;border:1px solid #1e3a6e;transform:rotateY(180deg)}
+  .face-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#444;margin-bottom:.6rem}
+  .back .face-label{color:#1e3a6e}
+  .section-tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#5b8dee;margin-bottom:.5rem;text-align:center}
+  .q-text{font-size:16px;font-weight:500;color:#fff;line-height:1.5;text-align:center}
+  .a-text{font-size:15px;color:#ccc;line-height:1.65;text-align:center}
+  .nav-row{width:100%;max-width:660px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:1rem}
+  .counter{font-size:13px;color:#555;text-align:center;flex:1}
+  .nav-btn{padding:10px 22px;font-size:13px;font-weight:500;cursor:pointer;border-radius:8px;border:1px solid #2a2a2a;background:#1a1a1a;color:#e2e2e2;transition:background .15s}
+  .nav-btn:hover{background:#222}
+  .nav-btn:disabled{opacity:.3;cursor:default}
+  .know-row{width:100%;max-width:660px;display:none;gap:10px;margin-bottom:1rem}
+  .card-wrap.flipped ~ .know-row{display:flex}
+  .know-btn{flex:1;padding:11px;font-size:13px;font-weight:600;cursor:pointer;border-radius:10px;border:none;transition:opacity .15s}
+  .know-btn.yes{background:#0a2e0a;color:#4aaa4a;border:1px solid #1a4a1a}
+  .know-btn.no{background:#2e0a0a;color:#c05050;border:1px solid #4a1a1a}
+  .know-btn:hover{opacity:.8}
+  .done-screen{display:none;width:100%;max-width:660px;background:#141414;border:1px solid #222;border-radius:16px;padding:2rem;text-align:center}
+  .done-screen.show{display:block}
+  @media(max-width:480px){.q-text{font-size:14px}.a-text{font-size:13px}.face{padding:1.4rem}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="title">Life &amp; Health Exam · Chapter 10</div>
+  <h1>Chapter Flashcards</h1>
+  <div class="subtitle">Kansas Statutes Pertinent to Life Insurance</div>
+  <div class="controls">
+    <select id="sectionFilter" onchange="filterSection()">
+      <option value="all">All Topics</option>
+<option value="Replacement">Replacement</option>
+<option value="Disclosure">Disclosure</option>
+<option value="Provisions">Provisions</option>
+<option value="Prohibited">Prohibited</option>
+<option value="Creditors">Creditors</option>
+<option value="Accelerated">Accelerated</option>
+<option value="Loans">Loans</option>
+<option value="Advertising">Advertising</option>
+<option value="Viatical">Viatical</option>
+<option value="Annuities">Annuities</option>
+    </select>
+    <button class="btn-sm" onclick="shuffle()">🔀 Shuffle</button>
+    <button class="btn-sm" onclick="resetProgress()">↺ Reset</button>
+  </div>
+  <div class="prog-wrap"><div class="prog-fill" id="prog"></div></div>
+  <div class="stats">
+    <span>Card <span class="stat-val" id="cardNum">1</span> of <span class="stat-val" id="cardTotal">0</span></span>
+    <span>✓ <span class="stat-val" id="knewCount" style="color:#4aaa4a">0</span> knew it</span>
+    <span>✗ <span class="stat-val" id="stillCount" style="color:#c05050">0</span> still learning</span>
+  </div>
+</div>
+
+<div class="card-wrap" id="cardWrap" onclick="flip()">
+  <div class="card-inner">
+    <div class="face front">
+      <div class="face-label">Question — tap to reveal answer</div>
+      <div class="section-tag" id="sectionText"></div>
+      <div class="q-text" id="qText"></div>
+    </div>
+    <div class="face back">
+      <div class="face-label">Answer</div>
+      <div class="a-text" id="aText"></div>
+    </div>
+  </div>
+</div>
+
+<div class="know-row" id="knowRow">
+  <button class="know-btn yes" onclick="markKnew()">✓ Knew it</button>
+  <button class="know-btn no" onclick="markLearning()">✗ Still learning</button>
+</div>
+
+<div class="nav-row">
+  <button class="nav-btn" id="prevBtn" onclick="prev()">← Prev</button>
+  <span class="counter" id="counter"></span>
+  <button class="nav-btn" id="nextBtn" onclick="next()">Next →</button>
+</div>
+
+<div class="done-screen" id="doneScreen">
+  <div style="font-size:32px;margin-bottom:.5rem">🎉</div>
+  <div style="font-size:20px;font-weight:600;color:#fff;margin-bottom:.5rem">Deck complete!</div>
+  <div id="doneStats" style="font-size:14px;color:#aaa;margin-bottom:1.2rem"></div>
+  <button class="btn-sm" onclick="restart()" style="padding:10px 24px;font-size:14px">Start Over</button>
+  <button class="btn-sm" onclick="reviewLearning()" style="padding:10px 24px;font-size:14px;margin-left:8px">Review Still Learning</button>
+</div>
+
+<a href="LH_Dashboard.html" style="position:fixed;bottom:16px;left:16px;padding:8px 16px;background:#141414;border:1px solid #2a2a2a;border-radius:8px;color:#888;font-size:12px;font-family:-apple-system,sans-serif;text-decoration:none;z-index:999">← Home</a>
+
+<script>
+const ALL_CARDS = [
+{ s:"Replacement", q:"What is replacement?", a:"Buying new life insurance or an annuity so the existing one lapses, is surrendered, is reissued with less cash value, is converted to reduced paid-up or extended term, or is assigned as collateral." },
+{ s:"Replacement", q:"Replacing insurer vs. existing insurer?", a:"Replacing issues the new policy; existing is the one being replaced." },
+{ s:"Replacement", q:"Name the replacement exemptions.", a:"Same insurer conversion or contractual change; group life; nonconvertible term with 5 years or less; mail solicitation." },
+{ s:"Replacement", q:"What notice does the agent give in a replacement?", a:"A Notice Regarding Replacement, acknowledged by the applicant." },
+{ s:"Replacement", q:"How soon must the replacing insurer notify the existing insurer?", a:"Within 3 working days." },
+{ s:"Replacement", q:"How long must replacement records be kept?", a:"3 years." },
+{ s:"Replacement", q:"Free look on a replacement policy?", a:"20 days." },
+{ s:"Disclosure", q:"When must an agent say they are acting as an insurance agent?", a:"At the beginning of the solicitation." },
+{ s:"Disclosure", q:"Buyer's guide vs. policy summary?", a:"Buyer's guide: generic, at application. Policy summary: specific to the policy, at or before delivery." },
+{ s:"Provisions", q:"Kansas group life grace period?", a:"31 days." },
+{ s:"Provisions", q:"When is a Kansas life policy incontestable?", a:"After 2 years." },
+{ s:"Provisions", q:"Can misstatement of age be adjusted after the contestable period?", a:"Yes." },
+{ s:"Provisions", q:"Can a participating policy guarantee dividends?", a:"No." },
+{ s:"Provisions", q:"What two provisions must every cash value policy have?", a:"A policy loan provision and a nonforfeiture provision." },
+{ s:"Provisions", q:"Kansas reinstatement period?", a:"3 years, with back premiums plus interest and proof of insurability." },
+{ s:"Provisions", q:"Individual life free look in Kansas?", a:"10 days from delivery." },
+{ s:"Provisions", q:"Does assignment need the insurer's consent?", a:"No." },
+{ s:"Prohibited", q:"Maximum backdating?", a:"6 months before the application date." },
+{ s:"Prohibited", q:"Maximum deferral of dividends?", a:"5 years." },
+{ s:"Prohibited", q:"Can a policy say the agent represents the client?", a:"No, that is prohibited." },
+{ s:"Creditors", q:"Are life proceeds protected from creditors?", a:"Yes, from creditors of the insured, policyowner and beneficiary." },
+{ s:"Accelerated", q:"Accelerated benefit qualifying events?", a:"Death expected within 24 months, extraordinary medical intervention, or permanent institutional confinement." },
+{ s:"Loans", q:"Maximum fixed policy loan interest rate?", a:"8% per year." },
+{ s:"Loans", q:"Adjustable loan rate timing?", a:"Set at least every 12 months; may change no more than every 3 months." },
+{ s:"Advertising", q:"Who is responsible for an advertisement?", a:"The insurer, regardless of who created it." },
+{ s:"Advertising", q:"How long must life and annuity ads be kept?", a:"5 years after they stop being used." },
+{ s:"Advertising", q:"Advertising violation fine?", a:"Up to $1,000 per violation, plus possible suspension or revocation." },
+{ s:"Viatical", q:"What does a viator receive?", a:"A percentage of the policy's face value." },
+{ s:"Viatical", q:"Terminally ill means…", a:"Death reasonably expected within 24 months." },
+{ s:"Viatical", q:"Chronically ill means…", a:"Unable to perform at least 2 ADLs, or needing supervision due to severe cognitive impairment." },
+{ s:"Viatical", q:"Viatical provider license fee and renewal?", a:"$1,000 to apply; $500 annual renewal." },
+{ s:"Viatical", q:"When is the viatical annual statement due?", a:"On or before March 1." },
+{ s:"Viatical", q:"How long after issue are viatical settlements prohibited?", a:"2 years, with exceptions." },
+{ s:"Annuities", q:"Minimum nonforfeiture interest rate on annuities?", a:"The lesser of 3% or the contract rate." },
+{ s:"Annuities", q:"Annuity training requirement?", a:"A one-time 4-hour course before selling; counts for 4 CE hours." }
+];
+
+let deck = [...ALL_CARDS];
+let idx = 0, knew = 0, still = 0;
+let marked = new Set();
+
+function filterSection() {
+  const val = document.getElementById('sectionFilter').value;
+  deck = val === 'all' ? [...ALL_CARDS] : ALL_CARDS.filter(c => c.s === val);
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function render() {
+  if (!deck.length) return;
+  const card = deck[idx];
+  document.getElementById('sectionText').textContent = card.s;
+  document.getElementById('qText').textContent = card.q;
+  document.getElementById('aText').textContent = card.a;
+  document.getElementById('cardWrap').classList.remove('flipped');
+  document.getElementById('cardNum').textContent = idx + 1;
+  document.getElementById('cardTotal').textContent = deck.length;
+  document.getElementById('counter').textContent = (idx + 1) + ' / ' + deck.length;
+  document.getElementById('prevBtn').disabled = idx === 0;
+  document.getElementById('nextBtn').disabled = idx === deck.length - 1;
+  document.getElementById('prog').style.width = ((idx + 1) / deck.length * 100) + '%';
+  document.getElementById('knewCount').textContent = knew;
+  document.getElementById('stillCount').textContent = still;
+}
+
+function flip() { document.getElementById('cardWrap').classList.toggle('flipped'); }
+
+function markKnew() { if (!marked.has(idx)) { knew++; marked.add(idx); } next(); }
+function markLearning() { if (!marked.has(idx)) { still++; marked.add(idx); } next(); }
+
+function next() {
+  if (idx < deck.length - 1) { idx++; render(); } else { showDone(); }
+}
+function prev() { if (idx > 0) { idx--; render(); } }
+
+function shuffle() {
+  deck = [...ALL_CARDS].sort(() => Math.random() - .5);
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('sectionFilter').value = 'all';
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function resetProgress() {
+  deck = [...ALL_CARDS];
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('sectionFilter').value = 'all';
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function restart() { resetProgress(); }
+
+function reviewLearning() {
+  const learning = deck.filter((_, i) => marked.has(i) && still > 0);
+  deck = deck.filter((_, i) => marked.has(i));
+  if (!deck.length) deck = [...ALL_CARDS];
+  idx = 0; knew = 0; still = 0; marked.clear();
+  document.getElementById('doneScreen').classList.remove('show');
+  render();
+}
+
+function showDone() {
+  document.getElementById('doneStats').textContent =
+    'Knew it: ' + knew + ' · Still learning: ' + still + ' · Unmarked: ' + (deck.length - marked.size);
+  document.getElementById('doneScreen').classList.add('show');
+}
+
+render();
+</script>
+<a href="index.html" style="position:fixed;bottom:16px;left:16px;padding:8px 16px;background:#141414;border:1px solid #2a2a2a;border-radius:8px;color:#888;font-size:12px;font-family:-apple-system,sans-serif;text-decoration:none;z-index:999">← Home</a>
+</body>
+</html>
