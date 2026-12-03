@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life & Health Exam — Study Dashboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #e2e2e2; min-height: 100vh; padding: 2rem 1rem; }
+  .container { max-width: 720px; margin: 0 auto; }
+  .header { margin-bottom: 2rem; }
+  .header h1 { font-size: 22px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .header p { font-size: 13px; color: #555; }
+  .progress-summary { background: #141414; border: 1px solid #222; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 2rem; display: flex; gap: 2rem; flex-wrap: wrap; }
+  .stat { display: flex; flex-direction: column; gap: 3px; }
+  .stat-val { font-size: 22px; font-weight: 600; color: #5b8dee; }
+  .stat-label { font-size: 11px; color: #555; letter-spacing: 1px; text-transform: uppercase; }
+  .practice-section { margin-bottom: 2rem; }
+  .practice-row { display: flex; align-items: center; justify-content: space-between; background: #0d1a2e; border: 1px solid #1e3a6e; border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+  .practice-name { font-size: 15px; font-weight: 500; color: #fff; }
+  .practice-desc { font-size: 12px; color: #888; margin-top: 2px; }
+  .btn { padding: 8px 18px; font-size: 12px; font-weight: 500; cursor: pointer; border-radius: 7px; border: 1px solid #1e3a6e; background: #0d1a2e; color: #5b8dee; text-decoration: none; display: inline-block; transition: background 0.15s; }
+  .btn:hover { background: #112040; }
+  .chapter { margin-bottom: 1.5rem; }
+  .chapter-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; cursor: pointer; user-select: none; }
+  .chapter-title { font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #888; }
+  .chapter-progress { font-size: 11px; color: #444; }
+  .chapter-body { display: none; }
+  .chapter-body.open { display: block; }
+  .section-row { display: flex; align-items: center; justify-content: space-between; background: #141414; border: 1px solid #1e1e1e; border-radius: 10px; padding: 12px 14px; margin-bottom: 6px; transition: border-color 0.15s; }
+  .section-row:hover { border-color: #2a2a2a; }
+  .section-row.done { border-color: #1a3a1a; }
+  .section-row.done .section-name { color: #aaa; }
+  .section-name { font-size: 14px; color: #e2e2e2; flex: 1; }
+  .section-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .badge-done { font-size: 10px; letter-spacing: 1px; color: #3a8a3a; background: #0d1f0d; border: 1px solid #1a3a1a; border-radius: 6px; padding: 3px 8px; }
+  .btn-sm { padding: 6px 14px; font-size: 12px; font-weight: 500; cursor: pointer; border-radius: 7px; border: 1px solid #2a2a2a; background: #1a1a1a; color: #e2e2e2; text-decoration: none; display: inline-block; transition: background 0.15s; }
+  .btn-sm:hover { background: #222; border-color: #3a3a3a; }
+  .btn-blue { border-color: #1e3a6e; background: #0d1a2e; color: #5b8dee; }
+  .btn-blue:hover { background: #112040; }
+  .divider { border: none; border-top: 1px solid #1a1a1a; margin: 1.5rem 0; }
+  @media (max-width: 480px) {
+    .progress-summary { flex-direction: column; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Life & Health Licensing Exam</h1>
+    <p>Study dashboard — 11 chapters, lessons, flashcards & quizzes</p>
+  </div>
+
+  <div class="progress-summary">
+    <div class="stat"><span class="stat-val" id="lessonsDone">0</span><span class="stat-label">Lessons Done</span></div>
+    <div class="stat"><span class="stat-val" id="quizzesDone">0</span><span class="stat-label">Quizzes Done</span></div>
+    <div class="stat"><span class="stat-val" id="avgScore">0%</span><span class="stat-label">Avg Score</span></div>
+  </div>
+
+  <div class="practice-section">
+    <div class="practice-row">
+      <div>
+        <div class="practice-name">Timed Practice Exam</div>
+        <div class="practice-desc">Full-length practice test with timer</div>
+      </div>
+      <a class="btn" href="LH_TimedExam.html">Start Exam →</a>
+    </div>
+    <div class="practice-row">
+      <div>
+        <div class="practice-name">Missed Questions Review</div>
+        <div class="practice-desc" id="missedCount">Review questions you got wrong</div>
+      </div>
+      <a class="btn" href="LH_MissedQuestions.html">Review →</a>
+    </div>
+    <div class="practice-row">
+      <div>
+        <div class="practice-name">Score History</div>
+        <div class="practice-desc">View your quiz & exam scores</div>
+      </div>
+      <a class="btn" href="LH_ScoreHistory.html">View →</a>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div id="chapters"></div>
+</div>
+
+<script>
+const CHAPTERS = [
+  { num: 1, title: "Completing the Application, Underwriting, and Delivering the Policy" },
+  { num: 2, title: "Types of Life Policies" },
+  { num: 3, title: "Life Policy Provisions, Riders, and Options" },
+  { num: 4, title: "Retirement and Other Insurance Concepts" },
+  { num: 5, title: "Field Underwriting Procedures" },
+  { num: 6, title: "Types of Accident and Health Policies" },
+  { num: 7, title: "Accident and Health Policy Provisions" },
+  { num: 8, title: "Social Insurance and Other Health Insurance Concepts" },
+  { num: 9, title: "Kansas Statutes and Regulations Common to All Lines" },
+  { num: 10, title: "Kansas Statutes Pertinent to Life Insurance" },
+  { num: 11, title: "Kansas Statutes Pertinent to Accident and Health Insurance" }
+];
+
+function getDone(key) {
+  try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch { return {}; }
+}
+
+function markDone(file) {
+  const d = getDone('lh_done');
+  d[file] = true;
+  localStorage.setItem('lh_done', JSON.stringify(d));
+  render();
+}
+
+function render() {
+  const done = getDone('lh_done');
+  const scores = JSON.parse(localStorage.getItem('lh_scores') || '[]');
+  const missed = JSON.parse(localStorage.getItem('lh_missed') || '[]');
+  
+  // Update summary stats
+  let lessonCount = 0, quizCount = 0;
+  CHAPTERS.forEach(ch => {
+    if (done[`LH_Ch${String(ch.num).padStart(2,'0')}_Lesson.html`]) lessonCount++;
+    if (done[`LH_Ch${String(ch.num).padStart(2,'0')}_Quiz.html`]) quizCount++;
+  });
+  
+  document.getElementById('lessonsDone').textContent = lessonCount;
+  document.getElementById('quizzesDone').textContent = quizCount;
+  
+  if (scores.length > 0) {
+    const avg = Math.round(scores.reduce((sum, s) => sum + s.score, 0) / scores.length);
+    document.getElementById('avgScore').textContent = avg + '%';
+  }
+  
+  document.getElementById('missedCount').textContent = 
+    missed.length > 0 ? `${missed.length} questions to review` : 'No missed questions yet';
+  
+  // Render chapters
+  const el = document.getElementById('chapters');
+  el.innerHTML = CHAPTERS.map((ch, ci) => {
+    const num = String(ch.num).padStart(2, '0');
+    const lessonFile = `LH_Ch${num}_Lesson.html`;
+    const flashcardsFile = `LH_Ch${num}_Flashcards.html`;
+    const quizFile = `LH_Ch${num}_Quiz.html`;
+    
+    const lessonDone = done[lessonFile];
+    const flashcardsDone = done[flashcardsFile];
+    const quizDone = done[quizFile];
+    const totalDone = [lessonDone, flashcardsDone, quizDone].filter(Boolean).length;
+    
+    return `<div class="chapter">
+      <div class="chapter-header" onclick="toggle(${ci})">
+        <span class="chapter-title">Chapter ${ch.num}: ${ch.title}</span>
+        <span class="chapter-progress">${totalDone}/3</span>
+      </div>
+      <div class="chapter-body" id="ch-${ci}">
+        <div class="section-row ${lessonDone ? 'done' : ''}">
+          <span class="section-name">Lesson</span>
+          <div class="section-actions">
+            ${lessonDone ? '<span class="badge-done">✓ DONE</span>' : ''}
+            <a class="btn-sm btn-blue" href="${lessonFile}">Open →</a>
+            ${!lessonDone ? `<button class="btn-sm" onclick="markDone('${lessonFile}')">Mark done</button>` : ''}
+          </div>
+        </div>
+        <div class="section-row ${flashcardsDone ? 'done' : ''}">
+          <span class="section-name">Flashcards</span>
+          <div class="section-actions">
+            ${flashcardsDone ? '<span class="badge-done">✓ DONE</span>' : ''}
+            <a class="btn-sm btn-blue" href="${flashcardsFile}">Open →</a>
+            ${!flashcardsDone ? `<button class="btn-sm" onclick="markDone('${flashcardsFile}')">Mark done</button>` : ''}
+          </div>
+        </div>
+        <div class="section-row ${quizDone ? 'done' : ''}">
+          <span class="section-name">Quiz</span>
+          <div class="section-actions">
+            ${quizDone ? '<span class="badge-done">✓ DONE</span>' : ''}
+            <a class="btn-sm btn-blue" href="${quizFile}">Open →</a>
+            ${!quizDone ? `<button class="btn-sm" onclick="markDone('${quizFile}')">Mark done</button>` : ''}
+          </div>
+        </div>
+      </div>
+    </div><hr class="divider">`;
+  }).join('');
+}
+
+function toggle(i) {
+  const el = document.getElementById('ch-' + i);
+  el.classList.toggle('open');
+}
+
+render();
+</script>
+</body>
+</html>

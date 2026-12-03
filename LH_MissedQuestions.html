@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L&H — Missed Questions Review</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #e2e2e2; min-height: 100vh; padding: 2rem 1rem; }
+  .container { max-width: 700px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 2rem; }
+  h1 { font-size: 24px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+  .subtitle { font-size: 14px; color: #888; }
+  .empty { background: #141414; border: 1px solid #222; border-radius: 12px; padding: 3rem 2rem; text-align: center; color: #555; }
+  .btn { padding: 10px 22px; font-size: 13px; font-weight: 500; cursor: pointer; border-radius: 8px; border: 1px solid #2a2a2a; background: #1a1a1a; color: #e2e2e2; transition: background 0.15s; text-decoration: none; display: inline-block; margin-top: 1rem; }
+  .btn:hover { background: #222; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Missed Questions Review</h1>
+    <p class="subtitle">Review questions you got wrong</p>
+  </div>
+
+  <div id="content">
+    <div class="empty">
+      <p>No missed questions yet!</p>
+      <p style="font-size:12px; margin-top:0.5rem">Take some quizzes to see your mistakes here.</p>
+      <a class="btn" href="LH_Dashboard.html">Back to Dashboard</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// This would load from localStorage lh_missed
+// For now just show empty state
+var missed = JSON.parse(localStorage.getItem('lh_missed') || '[]');
+if (missed.length > 0) {
+  document.querySelector('.subtitle').textContent = missed.length + ' questions to review';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L&amp;H Exam — Ch. 3</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #e2e2e2; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem; }
+  .deck { width: 100%; max-width: 680px; }
+  .label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #5b8dee; margin-bottom: 6px; }
+  .progress-wrap { background: #1e1e1e; border-radius: 2px; height: 4px; margin-bottom: 1.5rem; }
+  .progress-fill { height: 4px; background: #5b8dee; border-radius: 2px; transition: width 0.3s ease; }
+  .slide { display: none; min-height: 380px; flex-direction: column; }
+  .slide.active { display: flex; }
+  .card { background: #141414; border: 1px solid #222; border-radius: 12px; padding: 2rem; flex: 1; display: flex; flex-direction: column; justify-content: flex-start; }
+  .card.title-card { align-items: center; justify-content: center; text-align: center; background: #0d1a2e; border-color: #1e3a6e; }
+  h1 { font-size: 24px; font-weight: 600; color: #fff; margin-bottom: 8px; line-height: 1.3; }
+  h2 { font-size: 17px; font-weight: 600; color: #fff; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid #2a2a2a; }
+  .subtitle { font-size: 14px; color: #888; line-height: 1.6; }
+  .term-block { margin-bottom: 1rem; }
+  .term { font-size: 14px; font-weight: 600; color: #5b8dee; margin-bottom: 4px; }
+  .definition { font-size: 13px; color: #aaa; line-height: 1.6; }
+  .know-this { background: #0d1f0d; border: 1px solid #1a3a1a; border-radius: 10px; padding: 1rem 1.1rem; }
+  .know-this-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #3a8a3a; margin-bottom: 6px; }
+  .know-this p { font-size: 14px; color: #ccc; line-height: 1.65; }
+  .nav-row { display: flex; align-items: center; justify-content: space-between; margin-top: 1.25rem; }
+  .counter { font-size: 13px; color: #555; }
+  .nav-btns { display: flex; gap: 8px; }
+  .nav-btn { padding: 10px 22px; font-size: 13px; font-weight: 500; cursor: pointer; border-radius: 8px; border: 1px solid #2a2a2a; background: #1a1a1a; color: #e2e2e2; transition: background 0.15s; }
+  .nav-btn:hover { background: #222; border-color: #3a3a3a; }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+  @media (max-width: 480px) {
+    h1 { font-size: 20px; }
+    .card { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="label">Life &amp; Health · Chapter 3</div>
+  <div class="progress-wrap"><div class="progress-fill" id="prog" style="width:14%"></div></div>
+
+
+  <div class="slide active" id="s1">
+    <div class="card title-card">
+      <div class="label">Chapter 3 · Overview</div>
+      <h1>Life Policy Provisions, Riders, and Options</h1>
+      <p class="subtitle">Life &amp; Health Insurance Exam</p>
+    </div>
+  </div>
+  <div class="slide" id="s2">
+    <div class="card">
+      <h2>Key Terms</h2>
+      
+      <div class="term-block">
+        <div class="term">Activities of daily living (ADLs)</div>
+        <div class="definition">a person's essential activities that include bathing, dressing, eating, transferring, toileting, continence Assignment - transfer of rights of policy ownership Consideration - something of value that </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide" id="s3">
+    <div class="card">
+      <div class="know-this">
+        <div class="know-this-label">Know This</div>
+        <p>Entire contract = policy + copy of application + any riders or amendments</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide" id="s4">
+    <div class="card">
+      <div class="know-this">
+        <div class="know-this-label">Know This</div>
+        <p>Absolute assignment is the complete and permanent transfer of ownership rights; collateral assignment is the partial and temporary transfer of rights.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide" id="s5">
+    <div class="card">
+      <div class="know-this">
+        <div class="know-this-label">Know This</div>
+        <p>If NO beneficiary is named, policy proceeds go to the insured's estate.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide" id="s6">
+    <div class="card">
+      <div class="know-this">
+        <div class="know-this-label">Know This</div>
+        <p>Grace periods protect policyholders from losing insurance coverage if they are late on a premium payment.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide" id="s7">
+    <div class="card">
+      <div class="know-this">
+        <div class="know-this-label">Know This</div>
+        <p>Misstatement of age on the application will result in adjustment of premiums or benefits.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <span class="counter" id="counter">1 / 7</span>
+    <div class="nav-btns">
+      <button class="nav-btn" id="prevBtn" onclick="go(-1)" disabled>← Prev</button>
+      <button class="nav-btn" id="nextBtn" onclick="go(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var cur = 1, total = 7;
+  function go(dir) {
+    document.getElementById('s' + cur).classList.remove('active');
+    cur = Math.max(1, Math.min(total, cur + dir));
+    document.getElementById('s' + cur).classList.add('active');
+    document.getElementById('counter').textContent = cur + ' / ' + total;
+    document.getElementById('prevBtn').disabled = cur === 1;
+    document.getElementById('nextBtn').disabled = cur === total;
+    document.getElementById('prog').style.width = Math.round((cur / total) * 100) + '%';
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(-1);
+  });
+</script>
+</body>
+</html>

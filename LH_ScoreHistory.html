@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L&H — Score History</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #e2e2e2; min-height: 100vh; padding: 2rem 1rem; }
+  .container { max-width: 700px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 2rem; }
+  h1 { font-size: 24px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+  .subtitle { font-size: 14px; color: #888; }
+  .score-row { background: #141414; border: 1px solid #222; border-radius: 10px; padding: 14px 16px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .score-info { flex: 1; }
+  .score-title { font-size: 14px; font-weight: 500; color: #fff; margin-bottom: 2px; }
+  .score-date { font-size: 11px; color: #555; }
+  .score-value { font-size: 20px; font-weight: 600; color: #5b8dee; }
+  .score-value.pass { color: #3a8a3a; }
+  .score-value.fail { color: #c05050; }
+  .empty { background: #141414; border: 1px solid #222; border-radius: 12px; padding: 3rem 2rem; text-align: center; color: #555; }
+  .btn { padding: 10px 22px; font-size: 13px; font-weight: 500; cursor: pointer; border-radius: 8px; border: 1px solid #2a2a2a; background: #1a1a1a; color: #e2e2e2; transition: background 0.15s; text-decoration: none; display: inline-block; margin-top: 1rem; }
+  .btn:hover { background: #222; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Score History</h1>
+    <p class="subtitle" id="subtitle">Your quiz and exam scores</p>
+  </div>
+
+  <div id="content"></div>
+  
+  <div style="text-align:center; margin-top:2rem">
+    <a class="btn" href="LH_Dashboard.html">Back to Dashboard</a>
+  </div>
+</div>
+
+<script>
+var scores = JSON.parse(localStorage.getItem('lh_scores') || '[]');
+
+if (scores.length === 0) {
+  document.getElementById('content').innerHTML = `
+    <div class="empty">
+      <p>No scores yet!</p>
+      <p style="font-size:12px; margin-top:0.5rem">Complete some quizzes to see your scores here.</p>
+    </div>
+  `;
+} else {
+  document.getElementById('subtitle').textContent = scores.length + ' scores recorded';
+  
+  var html = scores.reverse().map(s => {
+    var date = new Date(s.date);
+    var dateStr = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    var title = s.type || ('Chapter ' + s.ch + ' Quiz');
+    var scoreClass = s.score >= 70 ? 'pass' : 'fail';
+    
+    return `<div class="score-row">
+      <div class="score-info">
+        <div class="score-title">${title}</div>
+        <div class="score-date">${dateStr} · ${s.correct}/${s.total} correct</div>
+      </div>
+      <div class="score-value ${scoreClass}">${s.score}%</div>
+    </div>`;
+  }).join('');
+  
+  document.getElementById('content').innerHTML = html;
+}
+</script>
+</body>
+</html>

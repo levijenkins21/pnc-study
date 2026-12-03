@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L&H — Timed Practice Exam</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #e2e2e2; min-height: 100vh; padding: 2rem 1rem; }
+  .container { max-width: 700px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 2rem; }
+  h1 { font-size: 24px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+  .subtitle { font-size: 14px; color: #888; }
+  .setup-card { background: #141414; border: 1px solid #222; border-radius: 12px; padding: 2rem; }
+  .setup-row { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #222; }
+  .setup-row:last-child { border-bottom: none; }
+  .setup-label { font-size: 14px; color: #aaa; }
+  .setup-value { font-size: 18px; font-weight: 600; color: #5b8dee; }
+  .btn { padding: 12px 32px; font-size: 14px; font-weight: 500; cursor: pointer; border-radius: 8px; border: 1px solid #1e3a6e; background: #0d1a2e; color: #5b8dee; transition: background 0.15s; margin-top: 1.5rem; width: 100%; }
+  .btn:hover { background: #112040; }
+  .btn-secondary { border-color: #2a2a2a; background: #1a1a1a; color: #e2e2e2; margin-top: 0.5rem; }
+  .btn-secondary:hover { background: #222; }
+  .timer { position: fixed; top: 20px; right: 20px; background: #0d1a2e; border: 1px solid #1e3a6e; border-radius: 8px; padding: 10px 16px; font-size: 18px; font-weight: 600; color: #5b8dee; }
+  .timer.warning { background: #2e1a0d; border-color: #6e3a1e; color: #ee8d5b; }
+  .question { background: #141414; border: 1px solid #222; border-radius: 12px; padding: 2rem; display: none; }
+  .question.active { display: block; }
+  .q-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid #222; }
+  .q-num { font-size: 11px; color: #555; }
+  .q-text { font-size: 16px; color: #fff; line-height: 1.6; margin-bottom: 1.5rem; }
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 8px; padding: 12px 14px; font-size: 14px; color: #e2e2e2; cursor: pointer; transition: all 0.15s; }
+  .choice:hover { background: #222; border-color: #3a3a3a; }
+  .choice.selected { background: #0d1a2e; border-color: #1e3a6e; color: #5b8dee; }
+  .nav-btns { display: flex; gap: 8px; justify-content: center; margin-top: 1.5rem; }
+  .progress { background: #1e1e1e; border-radius: 2px; height: 4px; margin: 1.5rem 0; }
+  .progress-fill { height: 4px; background: #5b8dee; border-radius: 2px; transition: width 0.3s; }
+  .score-card { background: #0d1a2e; border: 1px solid #1e3a6e; border-radius: 12px; padding: 2rem; text-align: center; }
+  .score-big { font-size: 48px; font-weight: 700; color: #5b8dee; margin-bottom: 8px; }
+  .score-label { font-size: 14px; color: #888; margin-bottom: 1.5rem; }
+  .score-detail { font-size: 13px; color: #aaa; line-height: 1.8; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Timed Practice Exam</h1>
+    <p class="subtitle" id="subtitle">Life & Health Insurance</p>
+  </div>
+
+  <div id="setup">
+    <div class="setup-card">
+      <div class="setup-row">
+        <span class="setup-label">Total Questions</span>
+        <span class="setup-value" id="totalQ">148</span>
+      </div>
+      <div class="setup-row">
+        <span class="setup-label">Time Limit</span>
+        <span class="setup-value">150 minutes</span>
+      </div>
+      <div class="setup-row">
+        <span class="setup-label">Passing Score</span>
+        <span class="setup-value">70%</span>
+      </div>
+      <button class="btn" onclick="startExam()">Start Exam</button>
+      <button class="btn btn-secondary" onclick="location.href='LH_Dashboard.html'">Back to Dashboard</button>
+    </div>
+  </div>
+
+  <div id="exam" style="display:none">
+    <div class="timer" id="timer">150:00</div>
+    <div class="progress"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+    <div id="questions"></div>
+    <div class="nav-btns">
+      <button class="btn" id="prevBtn" onclick="prev()" disabled>← Prev</button>
+      <button class="btn" id="nextBtn" onclick="next()">Next →</button>
+      <button class="btn" id="finishBtn" onclick="finish()" style="display:none">Finish Exam</button>
+    </div>
+  </div>
+
+  <div id="results" style="display:none">
+    <div class="score-card">
+      <div class="score-big" id="scorePercent">0%</div>
+      <div class="score-label">Exam Complete</div>
+      <div class="score-detail" id="scoreDetail"></div>
+      <button class="btn" onclick="location.href='LH_Dashboard.html'" style="margin-top:1.5rem">Back to Dashboard</button>
+      <button class="btn btn-secondary" onclick="location.reload()">Retake Exam</button>
+    </div>
+  </div>
+</div>
+
+<script src="question-banks.js"></script>
+<script>
+var questions = LH_QUESTIONS || [];
+var cur = 0, total = questions.length;
+var answers = {};
+var timeLeft = 150 * 60; // 150 minutes in seconds
+var timerInterval;
+
+document.getElementById('totalQ').textContent = total;
+
+function startExam() {
+  document.getElementById('setup').style.display = 'none';
+  document.getElementById('exam').style.display = 'block';
+  
+  // Build question HTML
+  var questionsHTML = questions.map((q, i) => {
+    var choicesHTML = q.c.map((c, j) => 
+      `<div class="choice" data-idx="${j}">${c}</div>`
+    ).join('');
+    
+    return `<div class="question ${i === 0 ? 'active' : ''}" id="q${i}">
+      <div class="q-header">
+        <span class="q-num">Question ${i+1} of ${total}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="choices" data-correct="${q.a}">
+        ${choicesHTML}
+      </div>
+    </div>`;
+  }).join('');
+  
+  document.getElementById('questions').innerHTML = questionsHTML;
+  
+  // Add choice click handlers
+  document.querySelectorAll('.choices').forEach((choicesEl, qIdx) => {
+    choicesEl.querySelectorAll('.choice').forEach((choice) => {
+      choice.addEventListener('click', function() {
+        choicesEl.querySelectorAll('.choice').forEach(c => c.classList.remove('selected'));
+        choice.classList.add('selected');
+        answers[qIdx] = parseInt(choice.getAttribute('data-idx'));
+        updateNav();
+      });
+    });
+  });
+  
+  startTimer();
+  show(0);
+}
+
+function startTimer() {
+  updateTimer();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimer();
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      finish();
+    }
+  }, 1000);
+}
+
+function updateTimer() {
+  var mins = Math.floor(timeLeft / 60);
+  var secs = timeLeft % 60;
+  var display = mins + ':' + String(secs).padStart(2, '0');
+  var timerEl = document.getElementById('timer');
+  timerEl.textContent = display;
+  if (timeLeft < 600) { // Last 10 minutes
+    timerEl.classList.add('warning');
+  }
+}
+
+function show(i) {
+  document.querySelectorAll('.question').forEach((q, idx) => {
+    q.classList.toggle('active', idx === i);
+  });
+  document.getElementById('prog').style.width = Math.round(((i+1) / total) * 100) + '%';
+  updateNav();
+}
+
+function updateNav() {
+  document.getElementById('prevBtn').disabled = cur === 0;
+  document.getElementById('nextBtn').style.display = cur === total - 1 ? 'none' : 'inline-block';
+  document.getElementById('finishBtn').style.display = cur === total - 1 ? 'inline-block' : 'none';
+}
+
+function next() {
+  if (cur < total - 1) { cur++; show(cur); }
+}
+
+function prev() {
+  if (cur > 0) { cur--; show(cur); }
+}
+
+function finish() {
+  clearInterval(timerInterval);
+  
+  var correct = 0;
+  questions.forEach((q, i) => {
+    if (answers[i] === q.a) correct++;
+  });
+  
+  var percent = Math.round((correct / total) * 100);
+  var passed = percent >= 70;
+  
+  document.getElementById('exam').style.display = 'none';
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('scorePercent').textContent = percent + '%';
+  document.getElementById('scoreDetail').innerHTML = 
+    `You got <strong>${correct} out of ${total}</strong> questions correct.<br>` +
+    (passed ? '<strong style="color:#3a8a3a">You passed!</strong>' : '<strong style="color:#c05050">You need 70% to pass.</strong>');
+  
+  // Save score
+  var scores = JSON.parse(localStorage.getItem('lh_scores') || '[]');
+  scores.push({ type: 'Timed Exam', score: percent, correct: correct, total: total, date: Date.now() });
+  localStorage.setItem('lh_scores', JSON.stringify(scores));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L&amp;H — Ch. 8 Flashcards</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #e2e2e2; min-height: 100vh; padding: 2rem 1rem; }
+  .container { max-width: 600px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 2rem; }
+  h1 { font-size: 20px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #888; }
+  .progress { background: #1e1e1e; border-radius: 2px; height: 4px; margin: 1.5rem 0; }
+  .progress-fill { height: 4px; background: #5b8dee; border-radius: 2px; transition: width 0.3s; }
+  .card-wrap { perspective: 1000px; min-height: 320px; display: flex; align-items: center; justify-content: center; }
+  .card { width: 100%; cursor: pointer; transition: transform 0.3s; }
+  .card-inner { position: relative; width: 100%; min-height: 300px; transition: transform 0.6s; transform-style: preserve-3d; }
+  .card.flipped .card-inner { transform: rotateY(180deg); }
+  .card-front, .card-back { position: absolute; width: 100%; min-height: 300px; backface-visibility: hidden; background: #141414; border: 1px solid #222; border-radius: 12px; padding: 2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .card-back { transform: rotateY(180deg); background: #0d1a2e; border-color: #1e3a6e; }
+  .card-num { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #555; margin-bottom: 1.5rem; }
+  .card-text { font-size: 16px; color: #e2e2e2; line-height: 1.6; text-align: center; }
+  .card-back .card-text { color: #fff; }
+  .card-hint { font-size: 11px; color: #444; margin-top: 1.5rem; }
+  .nav-btns { display: flex; gap: 8px; justify-content: center; margin-top: 1.5rem; }
+  .nav-btn { padding: 10px 22px; font-size: 13px; font-weight: 500; cursor: pointer; border-radius: 8px; border: 1px solid #2a2a2a; background: #1a1a1a; color: #e2e2e2; transition: background 0.15s; }
+  .nav-btn:hover { background: #222; }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Chapter 8 Flashcards</h1>
+    <p class="subtitle">Social Insurance and Other Health Insurance Concepts</p>
+  </div>
+  <div class="progress"><div class="progress-fill" id="prog" style="width:8%"></div></div>
+
+  <div id="cards">
+
+  <div class="card-wrap">
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-num">Card 1 of 12</div>
+          <div class="card-text">What is Benefit period?</div>
+          <div class="card-hint">Click to flip</div>
+        </div>
+        <div class="card-back">
+          <div class="card-num">Card 1 of 12</div>
+          <div class="card-text">a period of time during which benefits are paid under the policy</div>
+          <div class="card-hint">Click to flip back</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-wrap">
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-num">Card 2 of 12</div>
+          <div class="card-text">What is Enrollee?</div>
+          <div class="card-hint">Click to flip</div>
+        </div>
+        <div class="card-back">
+          <div class="card-num">Card 2 of 12</div>
+          <div class="card-text">a person enrolled in a health insurance plan, an insured (doesn't include dependents of the insured) Pre-existing conditions - conditions for which the insured has received diagnosis, advice, care, or</div>
+          <div class="card-hint">Click to flip back</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-wrap">
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-num">Card 3 of 12</div>
+          <div class="card-text">Key concept</div>
+          <div class="card-hint">Click to flip</div>
+        </div>
+        <div class="card-back">
+          <div class="card-num">Card 3 of 12</div>
+          <div class="card-text">Part A is hospital insurance; Part B is medical insurance.</div>
+          <div class="card-hint">Click to flip back</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-wrap">
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-num">Card 4 of 12</div>
+          <div class="card-text">Key concept</div>
+          <div class="card-hint">Click to flip</div>
+        </div>
+        <div class="card-back">
+          <div class="card-num">Card 4 of 12</div>
+          <div class="card-text">Medicare Part A does not cover outpatient hospital care. That's covered under Medicare Part B</div>
+          <div class="card-hint">Click to flip back</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-wrap">
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-num">Card 5 of 12</div>
+          <div class="card-text">Key concept</div>
+          <div class="card-hint">Click to flip</div>
+        </div>
+        <div class="card-back">
+          <div class="card-num">Card 5 of 12</div>
+          <div class="card-text">Medicare Part C expands Original Medicare benefits through private health insurance programs.</div>
+          <div class="card-hint">Click to flip back</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-wrap">
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-num">Card 6 of 12</div>
+          <div class="card-text">Key concept</div>
+          <div class="card-hint">Click to flip</div>
+        </div>
+        <div class="card-back">
+          <div class="card-num">Card 6 of 12</div>
+          <div class="card-text">Medicare supplement plans are sold through private insurers, not federal health insurance programs.</div>
+          <div class="card-hint">Click to flip back</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-wrap">
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-num">Card 7 of 12</div>
+          <div class="card-text">Key concept</div>
+          <div class="card-hint">Click to flip</div>
+        </div>
+        <div class="card-back">
+          <div class="card-num">Card 7 of 12</div>
+          <div class="card-text">All Medicare supplement plans must offer the core benefits available in Plan A.</div>
+          <div class="card-hint">Click to flip back</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-wrap">
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-num">Card 8 of 12</div>
+          <div class="card-text">Key concept</div>
+          <div class="card-hint">Click to flip</div>
+        </div>
+        <div class="card-back">
+          <div class="card-num">Card 8 of 12</div>
+          <div class="card-text">Coordination of benefits provision ensures that benefits are not paid in excess of the total losses incurred.</div>
+          <div class="card-hint">Click to flip back</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-wrap">
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-num">Card 9 of 12</div>
+          <div class="card-text">Key concept</div>
+          <div class="card-hint">Click to flip</div>
+        </div>
+        <div class="card-back">
+          <div class="card-num">Card 9 of 12</div>
+          <div class="card-text">Policies written on an occupational basis cover accidents or sicknesses that occur on or off the job. When written on a nonoccupational basis, policies cover claims that result solely from accidents o</div>
+          <div class="card-hint">Click to flip back</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-wrap">
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-num">Card 10 of 12</div>
+          <div class="card-text">Key concept</div>
+          <div class="card-hint">Click to flip</div>
+        </div>
+        <div class="card-back">
+          <div class="card-num">Card 10 of 12</div>
+          <div class="card-text">Residual disability is calculated as a percentage, determined by current earnings and earnings prior to disablement.</div>
+          <div class="card-hint">Click to flip back</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-wrap">
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-num">Card 11 of 12</div>
+          <div class="card-text">Key concept</div>
+          <div class="card-hint">Click to flip</div>
+        </div>
+        <div class="card-back">
+          <div class="card-num">Card 11 of 12</div>
+          <div class="card-text">Disability insurance premiums are deductible as business expense; benefits are taxable income for employee.</div>
+          <div class="card-hint">Click to flip back</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-wrap">
+    <div class="card" onclick="flip(this)">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-num">Card 12 of 12</div>
+          <div class="card-text">Key concept</div>
+          <div class="card-hint">Click to flip</div>
+        </div>
+        <div class="card-back">
+          <div class="card-num">Card 12 of 12</div>
+          <div class="card-text">Premiums paid by an employer are tax deductible as the employer's business expense.</div>
+          <div class="card-hint">Click to flip back</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="nav-btn" id="prevBtn" onclick="prev()" disabled>← Prev</button>
+    <button class="nav-btn" id="nextBtn" onclick="next()">Next →</button>
+  </div>
+</div>
+
+<script>
+  var cur = 0, total = 12;
+  var wraps = document.querySelectorAll('.card-wrap');
+  wraps.forEach((w, i) => { if (i !== 0) w.style.display = 'none'; });
+
+  function flip(el) {
+    el.classList.toggle('flipped');
+  }
+
+  function show(i) {
+    wraps.forEach((w, idx) => { w.style.display = idx === i ? 'flex' : 'none'; });
+    document.getElementById('prog').style.width = Math.round(((i+1) / total) * 100) + '%';
+    document.getElementById('prevBtn').disabled = i === 0;
+    document.getElementById('nextBtn').disabled = i === total - 1;
+  }
+
+  function next() {
+    if (cur < total - 1) { cur++; show(cur); }
+  }
+
+  function prev() {
+    if (cur > 0) { cur--; show(cur); }
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight') next();
+    if (e.key === 'ArrowLeft') prev();
+    if (e.key === ' ') { e.preventDefault(); var card = wraps[cur].querySelector('.card'); flip(card); }
+  });
+</script>
+</body>
+</html>

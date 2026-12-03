@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L&amp;H — Ch. 9 Quiz</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #e2e2e2; min-height: 100vh; padding: 2rem 1rem; }
+  .container { max-width: 700px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 2rem; }
+  h1 { font-size: 20px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #888; }
+  .progress { background: #1e1e1e; border-radius: 2px; height: 4px; margin: 1.5rem 0; }
+  .progress-fill { height: 4px; background: #5b8dee; border-radius: 2px; transition: width 0.3s; }
+  .question { background: #141414; border: 1px solid #222; border-radius: 12px; padding: 2rem; }
+  .q-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid #222; }
+  .q-cat { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #5b8dee; }
+  .q-num { font-size: 11px; color: #555; }
+  .q-text { font-size: 16px; color: #fff; line-height: 1.6; margin-bottom: 1.5rem; }
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 8px; padding: 12px 14px; font-size: 14px; color: #e2e2e2; cursor: pointer; transition: all 0.15s; }
+  .choice:hover { background: #222; border-color: #3a3a3a; }
+  .choice.selected { background: #0d1a2e; border-color: #1e3a6e; color: #5b8dee; }
+  .choice.correct { background: #0d1f0d; border-color: #1a3a1a; color: #3a8a3a; }
+  .choice.wrong { background: #2e0d0d; border-color: #3a1a1a; color: #c05050; }
+  .choice.disabled { pointer-events: none; opacity: 0.6; }
+  .feedback { margin-top: 1rem; padding: 12px; border-radius: 8px; font-size: 13px; display: none; }
+  .feedback.show { display: block; }
+  .feedback.correct { background: #0d1f0d; border: 1px solid #1a3a1a; color: #3a8a3a; }
+  .feedback.wrong { background: #2e0d0d; border: 1px solid #3a1a1a; color: #c05050; }
+  .explanation { margin-top: 1rem; padding: 12px; background: #0d1a2e; border: 1px solid #1e3a6e; border-radius: 8px; font-size: 13px; color: #aaa; line-height: 1.6; }
+  .nav-btns { display: flex; gap: 8px; justify-content: center; margin-top: 1.5rem; }
+  .nav-btn { padding: 10px 22px; font-size: 13px; font-weight: 500; cursor: pointer; border-radius: 8px; border: 1px solid #2a2a2a; background: #1a1a1a; color: #e2e2e2; transition: background 0.15s; }
+  .nav-btn:hover { background: #222; }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .btn-submit { border-color: #1e3a6e; background: #0d1a2e; color: #5b8dee; }
+  .btn-submit:hover { background: #112040; }
+  .score-card { background: #0d1a2e; border: 1px solid #1e3a6e; border-radius: 12px; padding: 2rem; text-align: center; }
+  .score-big { font-size: 48px; font-weight: 700; color: #5b8dee; margin-bottom: 8px; }
+  .score-label { font-size: 14px; color: #888; margin-bottom: 1.5rem; }
+  .score-detail { font-size: 13px; color: #aaa; line-height: 1.8; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Chapter 9 Quiz</h1>
+    <p class="subtitle">Kansas Statutes Common to All Lines — 21 Questions</p>
+  </div>
+  <div class="progress"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+
+  <div id="questions">
+
+  <div class="question" id="q0" style="display:block">
+    <div class="q-header">
+      <span class="q-cat">Commissioner</span>
+      <span class="q-num">Question 1 of 21</span>
+    </div>
+    <div class="q-text">The Kansas Commissioner of Insurance is:</div>
+    <div class="choices" data-correct="1">
+          <div class="choice" data-idx="0">Appointed by the governor for 4 years</div>
+          <div class="choice" data-idx="1">Elected for 4 years</div>
+          <div class="choice" data-idx="2">Elected for 6 years</div>
+          <div class="choice" data-idx="3">Appointed by the legislature</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">Elected for a 4-year term, at the same time as other state officials.</div>
+  </div>
+  <div class="question" id="q1" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Commissioner</span>
+      <span class="q-num">Question 2 of 21</span>
+    </div>
+    <div class="q-text">Every insurer authorized in Kansas must be examined at least every:</div>
+    <div class="choices" data-correct="2">
+          <div class="choice" data-idx="0">2 years</div>
+          <div class="choice" data-idx="1">3 years</div>
+          <div class="choice" data-idx="2">5 years</div>
+          <div class="choice" data-idx="3">10 years</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">At least once every 5 years, at the insurer's expense.</div>
+  </div>
+  <div class="question" id="q2" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Commissioner</span>
+      <span class="q-num">Question 3 of 21</span>
+    </div>
+    <div class="q-text">A hearing must be held within how many days of a written request?</div>
+    <div class="choices" data-correct="1">
+          <div class="choice" data-idx="0">10</div>
+          <div class="choice" data-idx="1">15</div>
+          <div class="choice" data-idx="2">30</div>
+          <div class="choice" data-idx="3">60</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">15 days.</div>
+  </div>
+  <div class="question" id="q3" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Commissioner</span>
+      <span class="q-num">Question 4 of 21</span>
+    </div>
+    <div class="q-text">Which of these is NOT a power of the Commissioner?</div>
+    <div class="choices" data-correct="2">
+          <div class="choice" data-idx="0">Subpoena witnesses</div>
+          <div class="choice" data-idx="1">Approve policy forms</div>
+          <div class="choice" data-idx="2">Write new insurance laws</div>
+          <div class="choice" data-idx="3">Issue cease and desist orders</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">The legislature writes laws. The Commissioner enforces them.</div>
+  </div>
+  <div class="question" id="q4" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Commissioner</span>
+      <span class="q-num">Question 5 of 21</span>
+    </div>
+    <div class="q-text">Max fine for willful unfair trade practices in a 6-month period?</div>
+    <div class="choices" data-correct="3">
+          <div class="choice" data-idx="0">$5,000</div>
+          <div class="choice" data-idx="1">$10,000</div>
+          <div class="choice" data-idx="2">$25,000</div>
+          <div class="choice" data-idx="3">$50,000</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">$5,000 per willful act, up to $50,000 in 6 months. Nonwillful: $1,000 per act, max $10,000.</div>
+  </div>
+  <div class="question" id="q5" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Insurers</span>
+      <span class="q-num">Question 6 of 21</span>
+    </div>
+    <div class="q-text">An insurer incorporated in Missouri doing business in Kansas is:</div>
+    <div class="choices" data-correct="1">
+          <div class="choice" data-idx="0">Domestic</div>
+          <div class="choice" data-idx="1">Foreign</div>
+          <div class="choice" data-idx="2">Alien</div>
+          <div class="choice" data-idx="3">Unauthorized</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">Another state = foreign. Outside the U.S. = alien.</div>
+  </div>
+  <div class="question" id="q6" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Insurers</span>
+      <span class="q-num">Question 7 of 21</span>
+    </div>
+    <div class="q-text">An insurer incorporated in Canada doing business in Kansas is:</div>
+    <div class="choices" data-correct="2">
+          <div class="choice" data-idx="0">Foreign</div>
+          <div class="choice" data-idx="1">Domestic</div>
+          <div class="choice" data-idx="2">Alien</div>
+          <div class="choice" data-idx="3">Fraternal</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">Outside the United States = alien.</div>
+  </div>
+  <div class="question" id="q7" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Insurers</span>
+      <span class="q-num">Question 8 of 21</span>
+    </div>
+    <div class="q-text">Which can a fraternal benefit society NOT issue?</div>
+    <div class="choices" data-correct="3">
+          <div class="choice" data-idx="0">Life insurance</div>
+          <div class="choice" data-idx="1">Annuities</div>
+          <div class="choice" data-idx="2">Health insurance</div>
+          <div class="choice" data-idx="3">Liability insurance</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">Fraternals issue life, health and annuities, not property or liability.</div>
+  </div>
+  <div class="question" id="q8" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Guaranty</span>
+      <span class="q-num">Question 9 of 21</span>
+    </div>
+    <div class="q-text">The Guaranty Association's limit for life death benefits on one life is:</div>
+    <div class="choices" data-correct="2">
+          <div class="choice" data-idx="0">$100,000</div>
+          <div class="choice" data-idx="1">$250,000</div>
+          <div class="choice" data-idx="2">$300,000</div>
+          <div class="choice" data-idx="3">$500,000</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">$300,000. Cash values are $100,000; annuities $250,000; major medical $500,000.</div>
+  </div>
+  <div class="question" id="q9" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Guaranty</span>
+      <span class="q-num">Question 10 of 21</span>
+    </div>
+    <div class="q-text">An agent tells a client the Guaranty Association makes the policy risk-free. This is:</div>
+    <div class="choices" data-correct="1">
+          <div class="choice" data-idx="0">Allowed if true</div>
+          <div class="choice" data-idx="1">An unfair trade practice</div>
+          <div class="choice" data-idx="2">Required disclosure</div>
+          <div class="choice" data-idx="3">Allowed only for annuities</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">Advertising Guaranty Association protection is prohibited.</div>
+  </div>
+  <div class="question" id="q10" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Licensing</span>
+      <span class="q-num">Question 11 of 21</span>
+    </div>
+    <div class="q-text">A temporary license may be issued for a maximum of:</div>
+    <div class="choices" data-correct="1">
+          <div class="choice" data-idx="0">90 days</div>
+          <div class="choice" data-idx="1">180 days</div>
+          <div class="choice" data-idx="2">1 year</div>
+          <div class="choice" data-idx="3">2 years</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">180 days, extendable once. No new business.</div>
+  </div>
+  <div class="question" id="q11" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Licensing</span>
+      <span class="q-num">Question 12 of 21</span>
+    </div>
+    <div class="q-text">Which is TRUE of a temporary licensee?</div>
+    <div class="choices" data-correct="2">
+          <div class="choice" data-idx="0">May write new business</div>
+          <div class="choice" data-idx="1">Must pass the exam first</div>
+          <div class="choice" data-idx="2">Cannot write new business</div>
+          <div class="choice" data-idx="3">May hold two per year</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">Temporary licensees keep existing business going but cannot write new business.</div>
+  </div>
+  <div class="question" id="q12" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Licensing</span>
+      <span class="q-num">Question 13 of 21</span>
+    </div>
+    <div class="q-text">An insurer must file a producer's appointment with NIPR within:</div>
+    <div class="choices" data-correct="2">
+          <div class="choice" data-idx="0">10 days</div>
+          <div class="choice" data-idx="1">15 days</div>
+          <div class="choice" data-idx="2">30 days</div>
+          <div class="choice" data-idx="3">60 days</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">30 days. Late certification is $25 a day.</div>
+  </div>
+  <div class="question" id="q13" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Licensing</span>
+      <span class="q-num">Question 14 of 21</span>
+    </div>
+    <div class="q-text">A resident producer needs how many CE hours every 2 years?</div>
+    <div class="choices" data-correct="1">
+          <div class="choice" data-idx="0">12, with 2 ethics</div>
+          <div class="choice" data-idx="1">18, with 3 ethics</div>
+          <div class="choice" data-idx="2">24, with 3 ethics</div>
+          <div class="choice" data-idx="3">20, with 4 ethics</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">18 hours including 3 of ethics.</div>
+  </div>
+  <div class="question" id="q14" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Licensing</span>
+      <span class="q-num">Question 15 of 21</span>
+    </div>
+    <div class="q-text">If CE isn't completed by the deadline, the license is:</div>
+    <div class="choices" data-correct="1">
+          <div class="choice" data-idx="0">Revoked immediately</div>
+          <div class="choice" data-idx="1">Suspended for 90 days</div>
+          <div class="choice" data-idx="2">Fined only</div>
+          <div class="choice" data-idx="3">Suspended for 30 days</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">Suspended for 90 days plus a $100 fine. If still not done, it expires.</div>
+  </div>
+  <div class="question" id="q15" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Licensing</span>
+      <span class="q-num">Question 16 of 21</span>
+    </div>
+    <div class="q-text">After a license has been expired more than 4 years, the agent must:</div>
+    <div class="choices" data-correct="2">
+          <div class="choice" data-idx="0">Pay a $100 fee</div>
+          <div class="choice" data-idx="1">Complete 18 CE hours</div>
+          <div class="choice" data-idx="2">Apply new and pass the exam</div>
+          <div class="choice" data-idx="3">Get reappointed only</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">After 4 years, a new license and the exam.</div>
+  </div>
+  <div class="question" id="q16" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Licensing</span>
+      <span class="q-num">Question 17 of 21</span>
+    </div>
+    <div class="q-text">A change of address must be reported within:</div>
+    <div class="choices" data-correct="1">
+          <div class="choice" data-idx="0">10 days</div>
+          <div class="choice" data-idx="1">30 days</div>
+          <div class="choice" data-idx="2">60 days</div>
+          <div class="choice" data-idx="3">90 days</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">30 days.</div>
+  </div>
+  <div class="question" id="q17" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Licensing</span>
+      <span class="q-num">Question 18 of 21</span>
+    </div>
+    <div class="q-text">After revocation, a person may reapply after:</div>
+    <div class="choices" data-correct="1">
+          <div class="choice" data-idx="0">1 year</div>
+          <div class="choice" data-idx="1">2 years</div>
+          <div class="choice" data-idx="2">3 years</div>
+          <div class="choice" data-idx="3">5 years</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">2 years from the Commissioner's order.</div>
+  </div>
+  <div class="question" id="q18" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Marketing</span>
+      <span class="q-num">Question 19 of 21</span>
+    </div>
+    <div class="q-text">An agent offers a client a gift card to buy a policy. This is:</div>
+    <div class="choices" data-correct="1">
+          <div class="choice" data-idx="0">Twisting</div>
+          <div class="choice" data-idx="1">Rebating</div>
+          <div class="choice" data-idx="2">Coercion</div>
+          <div class="choice" data-idx="3">Defamation</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">Any inducement not in the policy is rebating. Accepting it is illegal too.</div>
+  </div>
+  <div class="question" id="q19" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Marketing</span>
+      <span class="q-num">Question 20 of 21</span>
+    </div>
+    <div class="q-text">An agent misleadingly compares policies so a client drops a good one. This is:</div>
+    <div class="choices" data-correct="0">
+          <div class="choice" data-idx="0">Twisting</div>
+          <div class="choice" data-idx="1">Rebating</div>
+          <div class="choice" data-idx="2">Sliding</div>
+          <div class="choice" data-idx="3">Churning</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">Twisting: misrepresentation that persuades someone to switch to their detriment.</div>
+  </div>
+  <div class="question" id="q20" style="display:none">
+    <div class="q-header">
+      <span class="q-cat">Marketing</span>
+      <span class="q-num">Question 21 of 21</span>
+    </div>
+    <div class="q-text">A lender requires a borrower to buy insurance from a specific insurer. This is:</div>
+    <div class="choices" data-correct="2">
+          <div class="choice" data-idx="0">Rebating</div>
+          <div class="choice" data-idx="1">Twisting</div>
+          <div class="choice" data-idx="2">Coercion</div>
+          <div class="choice" data-idx="3">Unfair discrimination</div>
+    </div>
+    <div class="feedback"></div>
+    <div class="explanation" style="display:none">Requiring a specific insurer as a condition of a loan is coercion.</div>
+  </div>
+  </div>
+
+  <div class="nav-btns">
+    <button class="nav-btn" id="prevBtn" onclick="prev()" disabled>← Prev</button>
+    <button class="nav-btn btn-submit" id="submitBtn" onclick="submit()" style="display:none">Submit Answer</button>
+    <button class="nav-btn" id="nextBtn" onclick="next()">Next →</button>
+    <button class="nav-btn" id="finishBtn" onclick="finish()" style="display:none">Finish Quiz</button>
+  </div>
+
+  <div id="scoreCard" style="display:none">
+    <div class="score-card">
+      <div class="score-big" id="scorePercent">0%</div>
+      <div class="score-label">Quiz Complete</div>
+      <div class="score-detail" id="scoreDetail"></div>
+      <button class="nav-btn" onclick="location.reload()" style="margin-top:1.5rem">Try Again</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var cur = 0, total = 21;
+  var answers = {};
+  var submitted = {};
+
+  function show(i) {
+    document.querySelectorAll('.question').forEach((q, idx) => {
+      q.style.display = idx === i ? 'block' : 'none';
+    });
+    document.getElementById('prog').style.width = Math.round(((i+1) / total) * 100) + '%';
+    document.getElementById('prevBtn').disabled = i === 0;
+    document.getElementById('nextBtn').style.display = i === total - 1 ? 'none' : 'inline-block';
+    document.getElementById('finishBtn').style.display = i === total - 1 ? 'inline-block' : 'none';
+    updateSubmitBtn();
+  }
+
+  function updateSubmitBtn() {
+    var btn = document.getElementById('submitBtn');
+    var hasAnswer = answers[cur] !== undefined;
+    var isSubmitted = submitted[cur];
+    btn.style.display = hasAnswer && !isSubmitted ? 'inline-block' : 'none';
+  }
+
+  function next() {
+    if (cur < total - 1) { cur++; show(cur); }
+  }
+
+  function prev() {
+    if (cur > 0) { cur--; show(cur); }
+  }
+
+  document.querySelectorAll('.choices').forEach((choicesEl, qIdx) => {
+    choicesEl.querySelectorAll('.choice').forEach((choice) => {
+      choice.addEventListener('click', function() {
+        if (submitted[qIdx]) return;
+        choicesEl.querySelectorAll('.choice').forEach(c => c.classList.remove('selected'));
+        choice.classList.add('selected');
+        answers[qIdx] = parseInt(choice.getAttribute('data-idx'));
+        updateSubmitBtn();
+      });
+    });
+  });
+
+  function submit() {
+    var q = document.getElementById('q' + cur);
+    var choicesEl = q.querySelector('.choices');
+    var correctIdx = parseInt(choicesEl.getAttribute('data-correct'));
+    var userIdx = answers[cur];
+    
+    if (userIdx === undefined) return;
+    
+    submitted[cur] = true;
+    
+    var isCorrect = userIdx === correctIdx;
+    var choices = choicesEl.querySelectorAll('.choice');
+    choices.forEach((c, idx) => {
+      c.classList.add('disabled');
+      if (idx === correctIdx) c.classList.add('correct');
+      if (idx === userIdx && !isCorrect) c.classList.add('wrong');
+    });
+    
+    var feedback = q.querySelector('.feedback');
+    feedback.className = 'feedback show ' + (isCorrect ? 'correct' : 'wrong');
+    feedback.textContent = isCorrect ? '✓ Correct!' : '✗ Incorrect';
+    
+    var explanation = q.querySelector('.explanation');
+    explanation.style.display = 'block';
+    
+    updateSubmitBtn();
+    
+    // Save to missed questions if wrong
+    if (!isCorrect) {
+      var missed = JSON.parse(localStorage.getItem('lh_missed') || '[]');
+      missed.push({ ch: 9, q: cur, t: Date.now() });
+      localStorage.setItem('lh_missed', JSON.stringify(missed));
+    }
+  }
+
+  function finish() {
+    var correct = 0;
+    for (var i = 0; i < total; i++) {
+      var q = document.getElementById('q' + i);
+      var choicesEl = q.querySelector('.choices');
+      var correctIdx = parseInt(choicesEl.getAttribute('data-correct'));
+      if (answers[i] === correctIdx) correct++;
+    }
+    
+    var percent = Math.round((correct / total) * 100);
+    
+    document.getElementById('questions').style.display = 'none';
+    document.querySelector('.nav-btns').style.display = 'none';
+    document.getElementById('scoreCard').style.display = 'block';
+    document.getElementById('scorePercent').textContent = percent + '%';
+    document.getElementById('scoreDetail').innerHTML = 
+      `You got <strong>${correct} out of ${total}</strong> questions correct.<br>` +
+      (percent >= 70 ? 'Great work!' : 'Review the material and try again.');
+    
+    // Save score
+    var scores = JSON.parse(localStorage.getItem('lh_scores') || '[]');
+    scores.push({ ch: 9, score: percent, correct: correct, total: total, date: Date.now() });
+    localStorage.setItem('lh_scores', JSON.stringify(scores));
+  }
+
+  show(0);
+</script>
+</body>
+</html>
